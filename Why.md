@@ -4,6 +4,7 @@ I noticed some problems with other RTP plugins. Most of them are overcooked and 
 
 A simplistic approach to picking a spot in a circle is to pick a random radius and a random angle. However, the result ends up looking a little like this: 
 
+![](https://i.imgur.com/xd8eNog.png)
 ![](https://i.imgur.com/n6Ie5tH.png)
 
 It might look random enough at first glance, but selection seems to tend towards the middle
@@ -12,6 +13,7 @@ It might look random enough at first glance, but selection seems to tend towards
 
 A more nuanced approach is to take a square root of the random result to account for the inverse square law and shift all values out a bit, getting a result like this:
 
+![](https://i.imgur.com/AyzjXSy.png)
 ![](https://i.imgur.com/7ORYnXN.png)
 
 Looks great, but I seem to consistently get large untouched areas closer to the center. Even if I triple the number of attempts, it's a rough edge.
@@ -20,6 +22,7 @@ Looks great, but I seem to consistently get large untouched areas closer to the 
 
 However, it's entirely possible and frustratingly simple to create a uniform pattern, using one random location on a space-filling curve.
 
+![](https://i.imgur.com/wj7otVt.png)
 ![](https://i.imgur.com/gqHujNp.png)
 
 When I take it from 5000 points to 15000 again, the graph is as smooth as a baby's bottom
