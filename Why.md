@@ -34,4 +34,4 @@ When I take it from 5000 points to 15000 again, the graph is as smooth as a baby
 
 ![](https://i.imgur.com/Lr0nsOm.png)
 
-To ensure that each location has equal chance and reduce the number of random calls needed for it, a space-filling curve is currently my best option
+To ensure that each location has an equal chance of selection and to reduce the number of random calls needed for it, a space-filling curve is currently my best option
