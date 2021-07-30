@@ -13,7 +13,7 @@ It might look random enough at first glance, but selection seems to tend towards
 ![](https://i.imgur.com/wSnd0yO.png)
 
 ### Method 2
-A more nuanced approach is to take a square root of the random result to account for the inverse square law and shift all values out a bit, getting a result like this:
+A slightly more nuanced approach is to take a square root of the random result to account for the inverse square law and shift all values out a bit, getting a result like this:
 
 ![](https://i.imgur.com/AyzjXSy.png)
 ![](https://i.imgur.com/7ORYnXN.png)
