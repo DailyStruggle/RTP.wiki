@@ -27,7 +27,7 @@ This happens because smaller values get shifted farther from the circle's origin
 ### Method 3
 However, it's entirely possible and frustratingly simple to create a uniform pattern, using one random location on a space-filling curve.
 
-![](https://i.imgur.com/trYJbhf.png)
+![](https://i.imgur.com/Ci212ad.png)
 ![](https://i.imgur.com/gqHujNp.png)
 
 When I take it from 5000 points to 15000 again, the graph is as smooth as a baby's bottom
