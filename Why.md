@@ -28,24 +28,30 @@ This happens because smaller values get shifted farther from the circle's origin
 However, it's entirely possible and frustratingly simple to create a uniform pattern, using one random location on a space-filling curve.
 
 Given an integer area of a 2D donut shape,
+
 (outer circle area - inner circle area)
-r2 = outer radius
-r1 = inner radius
-area = 2*pi*(r2-r1)*avg(r2,r1)
+
+_r2 = outer radius_
+
+_r1 = inner radius_
+
+_area = 2(pi)(r2-r1)(avg(r2,r1))_
+
 simplified,
-area = pi*(r2-r1)*(r2+r1)
+
+_area = pi(r2-r1)(r2+r1)_
 
 get a new random spatial area, call it distance along a curve
 
-d = random(0,area)
+_d = random(0,area)_
 
 solve for the new radius
 
-r3 = sqrt(d/pi + centerRad^2)
+_r3 = sqrt(d/pi + centerRad^2)_
 
 convert the decimal component to an angle
 
-angle = r3 - int(r3)
+_angle = 2(pi)(r3 - int(r3))_
 
 and convert radius and angle to x,z coordinates as usual
 
