@@ -36,11 +36,15 @@ simplified,
 area = pi*(r2-r1)*(r2+r1)
 
 get a new random spatial area, call it distance along a curve
-d = random()
+
+d = random(0,area)
 
 solve for the new radius
+
 r3 = sqrt(d/pi + centerRad^2)
+
 convert the decimal component to an angle
+
 angle = r3 - int(r3)
 
 and convert radius and angle to x,z coordinates as usual
