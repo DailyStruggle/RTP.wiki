@@ -25,7 +25,7 @@ Looks great, but I seem to consistently get large untouched areas closer to the 
 ### Method 3
 However, it's entirely possible and frustratingly simple to create a uniform pattern, using one random location on a space-filling curve.
 
-![](https://i.imgur.com/wj7otVt.png)
+![](https://i.imgur.com/trYJbhf.png)
 ![](https://i.imgur.com/gqHujNp.png)
 
 When I take it from 5000 points to 15000 again, the graph is as smooth as a baby's bottom
