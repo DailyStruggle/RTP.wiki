@@ -18,7 +18,7 @@ A slightly more nuanced approach (used in BetterRTP) is to take a square root of
 ![](https://i.imgur.com/AyzjXSy.png)
 ![](https://i.imgur.com/7ORYnXN.png)
 
-Looks great, but I seem to consistently get large untouched areas closer to the center. Even if I triple the number of attempts, it's a rough edge.
+Looks great, but I seem to consistently get large untouched areas closer to the center. Even if I triple the number of attempts, it's a rough edge. This happens because smaller values get shifted farther from the circle's origin before the circle is stretched into a donut.
 
 ![](https://i.imgur.com/RJ0rzPj.png)
 
