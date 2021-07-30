@@ -46,14 +46,17 @@ angle = r3 - int(r3)
 and convert radius and angle to x,z coordinates as usual
 
 Checking each integer d from 0 to area, the result is a spiral pattern, with each layer at a distance of 1 from the last.
+
 ![](https://i.imgur.com/76ri32z.png)
 ![](https://i.imgur.com/I2dPFCI.png)
 
 applying randomization from 0 to area,
+
 ![](https://i.imgur.com/nOGuGL8.png)
 ![](https://i.imgur.com/mFr5tyJ.png)
 
 When I take it from 5000 points to 15000 again, the graph is as smooth as a baby's bottom
+
 ![](https://i.imgur.com/TJCr1mH.png)
 ![](https://i.imgur.com/Lr0nsOm.png)
 
