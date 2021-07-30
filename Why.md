@@ -20,4 +20,4 @@ However, it's entirely possible and frustratingly simple to create a uniform pat
 When I take it from 5000 points to 15000 again, the graph is as smooth as a baby's bottom
 ![](https://i.imgur.com/Lr0nsOm.png)
 
-I wanted to ensure that each location has equal chance
+To ensure that each location has equal chance and reduce the number of random calls needed for it, a space-filling curve is currently my best option
