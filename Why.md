@@ -71,3 +71,10 @@ When I take it from 5000 points to 15000 again, the graph is as smooth as a baby
 ![](https://i.imgur.com/Lr0nsOm.png)
 
 To ensure that each integer location has an equal chance of selection and to reduce the number of random calls needed for it, a space-filling curve is currently my best option
+
+### Sanity Check
+Just to make sure I was actually solving the problem, I took methods 2 and 3 to 60k iterations.
+
+here are the differences:
+![](https://i.imgur.com/A9h54Th.png)
+![](https://i.imgur.com/cmeC3IE.png)
