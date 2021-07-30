@@ -1,4 +1,4 @@
-Welcome to the RTP wiki!
+This page explains why this plugin was made and various solutions to random selection.
 
 I noticed some problems with other RTP plugins. Most of them are overcooked and aren't uniformly random.
 
