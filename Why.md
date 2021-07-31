@@ -78,3 +78,8 @@ Just to make sure I was actually solving the problem, I took methods 2 and 3 to 
 here are the differences:
 ![](https://i.imgur.com/A9h54Th.png)
 ![](https://i.imgur.com/cmeC3IE.png)
+
+### Square Equivalent
+A square spiral was harder to conceptualize, but it came out pretty clean and just as evenly distributed
+![](https://i.imgur.com/hfu5i4H.png)
+![](https://i.imgur.com/c8CkwPd.png)
