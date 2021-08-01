@@ -22,7 +22,15 @@ Looks great, but I seem to consistently get large untouched areas closer to the 
 
 ![](https://i.imgur.com/RJ0rzPj.png)
 
-This happens because smaller values get shifted farther from the circle's origin before the circle is stretched into a donut.
+This happens because the circle in the calculation is simply stretched into a donut, as if separating pizza slices.
+
+As you can see from the distance distributions (between the donut hole and donut edge),
+
+![number of placements at each distance, given 60k random placements](https://i.imgur.com/VYTpgot.png)
+
+In the stretched circle algorithm, there are close to 0 placements near the donut starting point and placement tends towards the outer edge. This creates some clustering around the edge of the donut, such that players get placed closer together as the distance from the center point increases and points closer to the center are less utilized.
+
+It's preferable to utilize available space equally.
 
 ### Method 3
 However, it's entirely possible and frustratingly simple to create a uniform pattern, using one random location on a space-filling curve.
