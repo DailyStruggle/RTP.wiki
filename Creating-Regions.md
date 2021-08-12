@@ -8,6 +8,7 @@ this will create a new region that will teleport players somewhere in world_neth
 
 
 Then you can set it as a world's default region using the setWorld command.
+
 _/rtp setWorld world:world_nether region:nether_
 
 this will ensure that when a player calls /rtp with no parameters in world_nether and has the proper permissions, they will be teleported somewhere within the region named "nether"
