@@ -1,9 +1,11 @@
 I made this plugin to fix 2 major holes in RTP plugin design:
 
 1. placement distribution
+
     i.e. uneven utilization of pre-generated land
 
 2. Excessive rerolls
+
     i.e. unpredictable time complexity, particularly when each selection requires chunk loading for placement, fixable with a better model that's compatible with placement memory.
 
 ### Method 1
