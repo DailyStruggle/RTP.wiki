@@ -1,21 +1,13 @@
 `
 
 rtp.*:
-
     description: access all rtp subcommands
-
     default: op
-
     children:
-
       rtp.see: true
-
       rtp.use: true
-
       rtp.reload: true
-
       rtp.noCooldown: true
-
       rtp.noDelay: true
       rtp.noDelay.chunks: true
       rtp.other: true
