@@ -3,7 +3,6 @@
 rtp.*:
 
     description: access all rtp subcommands
-
     default: op
     children:
       rtp.see: true
