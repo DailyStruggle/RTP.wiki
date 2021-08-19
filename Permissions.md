@@ -1,3 +1,4 @@
+list:
 ```
 rtp.*:
     description: access all rtp subcommands
@@ -95,5 +96,4 @@ rtp.*:
   rtp.onEvent.teleport:
     description: randomly teleport player on teleport, recursively
     default: false
-
 ```
