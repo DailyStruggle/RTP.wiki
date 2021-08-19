@@ -1,0 +1,97 @@
+`rtp.*:
+    description: access all rtp subcommands
+    default: op
+    children:
+      rtp.see: true
+      rtp.use: true
+      rtp.reload: true
+      rtp.noCooldown: true
+      rtp.noDelay: true
+      rtp.noDelay.chunks: true
+      rtp.other: true
+      rtp.notme: true
+      rtp.world: true
+      rtp.worlds.*: true
+      rtp.region: true
+      rtp.regions.*: true
+      rtp.setWorld: true
+      rtp.setRegion: true
+      rtp.params: true
+  rtp.see:
+    description: allow player to tab for rtp commands
+    default: true
+  rtp.use:
+    description: allow player to use /rtp
+    default: true
+  rtp.reload:
+    description: allow player to use /rtp reload
+    default: op
+  rtp.noDelay:
+    description: skip the teleport delay
+    default: op
+  rtp.noDelay.chunks:
+    description: skip chunk loading
+    default: op
+  rtp.noCooldown:
+    description: skip the teleport cooldown
+    default: op
+  rtp.other:
+    description: allow player to teleport another player.
+    default: op
+  rtp.notme:
+    description: don't let player be teleported by someone else.
+    default: op
+  rtp.world:
+    description: allow player to specify any world they have permission for
+    default: op
+  rtp.worlds.*:
+    description: allow player to teleport to any world from any world
+    default: op
+  rtp.region:
+    description: allow player to specify any region they have permission for
+    default: op
+  rtp.regions.*:
+    description: allow player to teleport to any region
+    default: op
+  rtp.setWorld:
+    description: allow player to update rtp settings for each world
+    default: op
+  rtp.setRegion:
+    description: allow player to update rtp settings for each region
+    default: op
+  rtp.params:
+    description: allow player to use custom parameters for their teleport
+    default: op
+    children:
+      rtp.unqueued: true
+  rtp.unqueued:
+    description: if no locations are queued, generate a new location
+    default: op
+  rtp.onEvent.*:
+    description: inescapable chaos
+    default: false
+    children:
+      rtp.onEvent.join: true
+      rtp.onEvent.respawn: true
+      rtp.onEvent.changeWorld: true
+      rtp.onEvent.move: true
+      rtp.onEvent.teleport: true
+  rtp.onEvent.join:
+    description: randomly teleport player on every join
+    default: false
+  rtp.onEvent.firstJoin:
+    description: randomly teleport player on player's first join
+    default: false
+  rtp.onEvent.respawn:
+    description: randomly teleport player on respawn after death
+    default: false
+  rtp.onEvent.changeWorld:
+    description: randomly teleport player upon changing worlds
+    default: false
+  rtp.onEvent.move:
+    description: randomly teleport player on movement
+    default: false
+  rtp.onEvent.teleport:
+    description: randomly teleport player on teleport, recursively
+    default: false
+`
