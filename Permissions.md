@@ -1,4 +1,4 @@
-`
+```
 
 rtp.*:
     description: access all rtp subcommands
@@ -97,4 +97,4 @@ rtp.*:
     description: randomly teleport player on teleport, recursively
     default: false
 
-`
+```
