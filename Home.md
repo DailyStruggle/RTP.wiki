@@ -13,4 +13,4 @@ e.g.
 * optionally teleport by parameters
 
 
-A custom selection algorithm allows the plugin to step over learned placements rather than reroll, without affecting the random distribution. 
+A custom selection algorithm allows the plugin to step over learned placements rather than reroll, without affecting the random distribution. You can see more about the algorithm here - https://github.com/DailyStruggle/RTP/wiki/Why
