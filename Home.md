@@ -2,7 +2,7 @@ Welcome to the RTP wiki!
 
 In this wiki, I'll explain roughly how the plugin works, including setup and configuration.
 
-The plugin was designed to fill specific needs that are still unmet by more popular random teleportation plugins, 
+The plugin was designed to fill operator needs that are still unmet by more popular random teleportation plugins, 
 
 e.g.
 * placement learning, for improving stability as time passes
@@ -11,3 +11,4 @@ e.g.
 * optionally grow region get new placements
 * optionally queue locations ahead of time on a timer, and control who can generate new locations on the fly
 * optionally teleport by parameters
+
