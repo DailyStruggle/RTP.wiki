@@ -6,6 +6,7 @@
 
 /rtp help - see commands that the user has permission for
 
+/rtp reload - reload regions and configuration files
 
 /rtp setWorld - update parameters for a world
 * name:[string] - what to call the world in commands, if not its default name
