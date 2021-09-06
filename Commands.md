@@ -2,7 +2,7 @@
 * world:[world] - teleport within a world's default region
 * region:[region] - teleport within a specific region
 * player:[player] - teleport a different player
-* region parameters - make a temporary region to teleport the player according to the given parameters, using default parameters where not defined 
+* region parameters - make a temporary region to teleport the sender or specified player according to the given parameters, using default parameters where not defined 
 
 /rtp help - see commands that the user has permission for
 
@@ -15,7 +15,10 @@
 * override:[world] what other world to send the player to if the player doesn't have permission for the world they're in
 
 /rtp setRegion - make or change a region by name
+* region:[region] - which region to update or create
 * world:[world] - which world to teleport to
 * shape:[shape] - what shape to teleport within
 * etc., matching region settings
 
+/rtp fill - load and check each chunk along the curve, to learn bad placements and reduce future rerolls
+* region:[world] - which world to teleport to
