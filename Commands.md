@@ -22,4 +22,5 @@
 
 /rtp fill - load and check each chunk along the curve, to learn bad placements and reduce future rerolls
 * region:[region] - which world to teleport to
+
 As learned data becomes useless if region settings change, any fill commands should be run after region configuration
