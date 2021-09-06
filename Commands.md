@@ -23,4 +23,5 @@
 
 /rtp fill - load and check each chunk within the region, to learn bad placements and reduce future rerolls
 * region:[region] - which region to fill
+
     As learned data becomes useless if region settings change, any fill commands should be run after region configuration
