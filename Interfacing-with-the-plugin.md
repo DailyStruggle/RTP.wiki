@@ -15,6 +15,7 @@ You can reference these new events:
 * RandomPreTeleportEvent
 * RandomTeleportEvent
 * TeleportCancelEvent
+note: 'RandomSelectEvent' and 'LoadChunksEvent' may be called from a queue task
 
 and to get a TeleportRegion by name, you can use 
 ```
