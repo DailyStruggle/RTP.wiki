@@ -10,8 +10,10 @@ to reference this code in a maven project, use the following in your pom.xml
 ```
 
 You can reference these custom events:
-* RandomSelectEvent
-* LoadChunksEvent
+* RandomSelectPlayerEvent
+* RandomSelectQueueEvent
+* LoadChunksPlayerEvent
+* LoadChunksQueueEvent
 * RandomPreTeleportEvent
 * RandomTeleportEvent
 * TeleportCancelEvent
