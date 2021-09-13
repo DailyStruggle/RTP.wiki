@@ -16,4 +16,7 @@ You can reference these new events:
 * RandomTeleportEvent
 * TeleportCancelEvent
 
-and to get a TeleportRegion by name, you can use RTP.getRegion(String regionName)
+and to get a TeleportRegion by name, you can use 
+```
+TeleportRegion teleportRegion = RTP.getRegion(String regionName)
+```
