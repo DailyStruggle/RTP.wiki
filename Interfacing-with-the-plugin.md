@@ -9,7 +9,7 @@ to reference this code in a maven project, use the following in your pom.xml
 </dependency>
 ```
 
-You can reference these new events:
+You can reference these custom events:
 * RandomSelectEvent
 * LoadChunksEvent
 * RandomPreTeleportEvent
