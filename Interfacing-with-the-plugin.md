@@ -8,3 +8,12 @@ to reference this code in a maven project, use the following in your pom.xml
     <scope>provided</scope>
 </dependency>
 ```
+
+You can reference these new events:
+* RandomSelectEvent
+* LoadChunksEvent
+* RandomPreTeleportEvent
+* RandomTeleportEvent
+* TeleportCancelEvent
+
+and to get a TeleportRegion by name, you can use RTP.getRegion(String regionName)
