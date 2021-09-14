@@ -1,10 +1,10 @@
-to reference this code in a maven project, use the following in your pom.xml
+to reference this code in a maven project, add the following to your pom.xml
 
 ```
 <dependency>
     <groupId>io.github.dailystruggle</groupId>
     <artifactId>RTP</artifactId>
-    <version>1.2.7</version>
+    <version>1.3.0</version>
     <scope>provided</scope>
 </dependency>
 ```
