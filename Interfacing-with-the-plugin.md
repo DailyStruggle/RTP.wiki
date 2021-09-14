@@ -1,3 +1,4 @@
+### As a Maven Dependency
 to reference this code in a maven project, add the following to your pom.xml
 
 ```
@@ -9,7 +10,7 @@ to reference this code in a maven project, add the following to your pom.xml
 </dependency>
 ```
 
-You can reference these custom events:
+### Custom Events
 * RandomSelectPlayerEvent
 * RandomSelectQueueEvent
 * LoadChunksPlayerEvent
@@ -18,7 +19,7 @@ You can reference these custom events:
 * RandomTeleportEvent
 * TeleportCancelEvent
 
-and to get a TeleportRegion by name, you can use 
+### Getting a region by name
 ```
 TeleportRegion teleportRegion = RTP.getRegion(String regionName)
 ```
