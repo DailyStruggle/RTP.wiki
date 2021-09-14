@@ -18,8 +18,6 @@ You can reference these custom events:
 * RandomTeleportEvent
 * TeleportCancelEvent
 
-note: 'RandomSelectEvent' and 'LoadChunksEvent' may be called from a queue task
-
 and to get a TeleportRegion by name, you can use 
 ```
 TeleportRegion teleportRegion = RTP.getRegion(String regionName)
