@@ -5,7 +5,7 @@ to reference this code in a maven project, add the following to your pom.xml
 <dependency>
     <groupId>io.github.dailystruggle</groupId>
     <artifactId>RTP</artifactId>
-    <version>1.3.0</version>
+    <version>INSERT_VERSION</version>
     <scope>provided</scope>
 </dependency>
 ```
