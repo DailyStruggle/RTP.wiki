@@ -39,7 +39,7 @@ public final class OnRandomTeleport implements Listener {
 ```
 Highest priority should make this run last, in case the location is modified by another listener. In this case, I want to make a platform in the next gametick rather than right now.
 
-and I register the listener normally
+and I register the listener normally in my main plugin file
 ```
 getServer().getPluginManager().registerEvents(new OnRandomTeleport(),this);
 ```
