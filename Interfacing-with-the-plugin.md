@@ -25,11 +25,11 @@ to reference this code in a maven project, add the following to your pom.xml
 TeleportRegion teleportRegion = RTP.getRegion(String regionName)
 ```
 
-### how I create a platform under the player using RandomTeleportEvent
-In an event listener, I schedule a function to run in the next gametick, using the target location given by the event
+### Doing stuff on event
+In an event listener, reference any event getters and run code.
 ```
 public final class OnRandomTeleport implements Listener {
-    @EventHandler(priority = EventPriority.HIGHEST) //highest priority should make this run last, in case of modified location
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onRandomTeleport(RandomTeleportEvent event) {
         if(configs.config.platformRadius>=0) {
             Bukkit.getScheduler().runTask(plugin, ()->makePlatform(event.getTo()));
@@ -37,6 +37,8 @@ public final class OnRandomTeleport implements Listener {
     }
 }
 ```
+Highest priority should make this run last, in case the location is modified by another listener.
+Scheduling the task will make it run a bit later. In this case, I want to make a platform in the next gametick rather than right now.
 
 and I register the listener normally
 ```
