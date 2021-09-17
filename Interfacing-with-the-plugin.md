@@ -26,7 +26,7 @@ TeleportRegion teleportRegion = RTP.getRegion(String regionName)
 ```
 
 ### Doing stuff on event
-In an event listener, reference any event getters and run code.
+In an event listener, reference any event getters and run necessary code.
 ```
 public final class OnRandomTeleport implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
@@ -37,8 +37,7 @@ public final class OnRandomTeleport implements Listener {
     }
 }
 ```
-Highest priority should make this run last, in case the location is modified by another listener.
-Scheduling the task will make it run a bit later. In this case, I want to make a platform in the next gametick rather than right now.
+Highest priority should make this run last, in case the location is modified by another listener. In this case, I want to make a platform in the next gametick rather than right now.
 
 and I register the listener normally
 ```
