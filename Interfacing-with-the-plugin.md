@@ -54,3 +54,15 @@ static boolean check(Location location) { }
 ```
 
 Checks can be added by getting a handle to the method and passing it to RTP, as done in https://github.com/DailyStruggle/RTP/blob/main/addons/RTP_Domain/src/main/java/io/github/dailystruggle/rtp_domain/RTP_Domain.java
+
+### Adding Sub-Commands
+If you want to add or replace a sub-command with its own permission, commands, and parameters, you can add any CommandExecutor like so:
+```
+RTP.setSubCommand("help", "rtp.see", new Help()));
+```
+or
+```
+SubCommand mySubCommand = new SubCommandImpl("rtp.see", new Help());
+mySubCommand.setSubParam("something","rtp.inconspicuous",null);
+RTP.setSubCommand("help", mySubCommand);
+```
