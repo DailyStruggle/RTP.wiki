@@ -23,7 +23,7 @@ note data has the following format:
 
 `instrument.tone`
 
-
+https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Instrument.html
 * instrument: what instrument to use, default=PIANO
 * tone: what tone to use, default=0
 
@@ -33,7 +33,7 @@ particle data has the following format:
 
 `particle.number`
 
-
+https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html
 * particle: what particle to show, required
 * number: how many particles, default=0
 
@@ -42,7 +42,7 @@ potion data has the following format:
 
 `potionEffectType.duration.amplifier.ambient.particles.icon`
 
-
+https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html
 * potionEffectType: what potion effect to use, required
 * duration: how long, in ticks, the potion should last, default=255
 * amplifier: how strong the effect should be, default=1
@@ -55,7 +55,7 @@ sound data has the following format:
 
 `sound.volume.pitch`
 
-
+https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html
 * sound: what sound use, required
 * volume: how loud as a percentage, default=100
 * pitch: pitch as a percentage, default=100
