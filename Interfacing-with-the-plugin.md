@@ -43,3 +43,14 @@ and I register the listener normally in my main plugin file
 ```
 getServer().getPluginManager().registerEvents(new OnRandomTeleport(),this);
 ```
+
+
+### Adding Location Checks
+This plugin keeps a list of method handles for location checking. You can also add arbitrary location checks from various plugins.
+
+Each method takes a location as an input and returns a boolean, as follows:
+```
+static boolean check(Location location) { }
+```
+
+Checks can be added by getting a handle to the method and passing it to RTP, as done in https://github.com/DailyStruggle/RTP/blob/main/addons/RTP_Domain/src/main/java/io/github/dailystruggle/rtp_domain/RTP_Domain.java
