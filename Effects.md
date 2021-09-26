@@ -15,7 +15,7 @@ firework data has the following format:
 https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/FireworkEffect.Type.html
 * type: what shape of firework, default=BALL
 * number: how many fireworks, default=1
-* power: how long before exploding, default=0
+* power: how far to go before exploding, default=0
 * color: ignition color, default=ffffff
 * fade: fade color, default=ffffff
 * flicker: whether to flicker, default=false
