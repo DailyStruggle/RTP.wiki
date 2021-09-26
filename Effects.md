@@ -58,6 +58,7 @@ sound data has the following format:
 
 `sound.volume.pitch`
 
+There are 600+ sounds and tabcompletion has limits, so it isn't useful to register all of them as permissions. You'll need to copy/paste.
 https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html
 * sound: what sound use, required
 * volume: how loud as a percentage, default=100
