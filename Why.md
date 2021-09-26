@@ -19,7 +19,7 @@ It might look random enough at first glance, but selection seems to tend towards
 ![](https://i.imgur.com/wSnd0yO.png)
 
 ### Method 2
-A slightly more nuanced approach ([used in BetterRTP](https://github.com/SuperRonanCraft/BetterRTP/blob/db14e688b9ec1de129db6eef86308e9f915e51a8/src/main/java/me/SuperRonanCraft/BetterRTP/references/worlds/WorldPlayer.java#L166-L177)) is to take a square root of the random result to account for the inverse square law and shift all values out some, getting a result like this:
+A slightly more nuanced approach ([previously used in BetterRTP](https://github.com/SuperRonanCraft/BetterRTP/blob/db14e688b9ec1de129db6eef86308e9f915e51a8/src/main/java/me/SuperRonanCraft/BetterRTP/references/worlds/WorldPlayer.java#L166-L177)) is to take a square root of the random result to account for the inverse square law and shift all values out some, getting a result like this:
 
 ![](https://i.imgur.com/AyzjXSy.png)
 ![](https://i.imgur.com/7ORYnXN.png)
