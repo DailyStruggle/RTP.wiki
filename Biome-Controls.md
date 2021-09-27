@@ -1,10 +1,10 @@
-# config.yml
+# 1.0 config.yml
 config.yml contains an optional whitelist/blacklist, to be compared against a location/s biome before trying to load the chunk. This can be used for global regulation of biome placements.
 
-## example uses
+## 1.1 example uses
 here are some example use cases
 
-### optimization
+### 1.1.1 optimization
 by removing any biome that's likely to produce an undesired block (e.g. water), the chunk won't need to be loaded to check that block.
 
 here's a sample of a 1.17 biome list to reduce water and void hits
@@ -33,7 +33,7 @@ biomes:
   - MUSHROOM_FIELD_SHORE
 ```
 
-### Manipulating Biome Rarity
+### 1.1.2 Manipulating Biome Rarity
 by removing biomes as selection options, you can force players to explore to find them.
 
 You can whitelist common biomes, e.g.
@@ -54,7 +54,7 @@ biomes:
   - MUSHROOM_FIELD_SHORE
 ```
 
-# Biome Parameter
+# 2.0 Biome Parameter
 When using /rtp with the rtp.biome permission, there's the option of specifying a biome to teleport to 
 
 ```
