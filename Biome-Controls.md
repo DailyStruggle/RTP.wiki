@@ -66,3 +66,6 @@ When using /rtp with the rtp.biome permission, there's the option of specifying 
 The selection algorithm will select a random location, then look up a nearest known location for the biome specified. If there is no known location for the biome, it will try a whole bunch of locations until it finds one or runs out of tries.
 
 For best results, running /rtp fill will locate every biome within a region (that isn't blacklisted).
+
+#3.0 custom worlds
+Because of limitations in how bukkit currently resolves biomes, biome selection within RTP might not work correctly with custom biomes. Where possible, it's preferable to use tools included with the world generator used.
