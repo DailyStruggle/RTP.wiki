@@ -67,5 +67,7 @@ The selection algorithm will select a random location, then look up a nearest kn
 
 For best results, running /rtp fill will locate every biome within a region (that isn't blacklisted).
 
-# 3.0 custom worlds
+# 3.0 biomes in custom worlds
 Because of limitations in how bukkit currently resolves biomes, biome selection within RTP might not work correctly with custom biomes. Where possible, it's preferable to use tools included with the world generator used.
+
+I look forward to supporting custom biomes in the future.
