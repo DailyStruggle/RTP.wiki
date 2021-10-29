@@ -1,4 +1,4 @@
-### As a Maven Dependency
+### Reference as a Maven Dependency
 to reference this code in a maven project, add the following to your pom.xml
 
 ```
