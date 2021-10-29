@@ -1,3 +1,4 @@
+(custom biomes not supported)
 # 1.0 config.yml
 config.yml contains an optional whitelist/blacklist, to be compared against a location/s biome before trying to load the chunk. This can be used for global regulation of biome placements.
 
