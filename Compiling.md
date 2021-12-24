@@ -6,3 +6,4 @@
 * Java 16
 * vm flag --illegal-access=permit
 
+todo: instructions
