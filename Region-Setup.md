@@ -31,11 +31,11 @@ or more simply by using `/rtp setRegion region:[new region name]` with any/all s
 
 To delete a region, remove it from `regions.yml`
 
-Only one region can be selected by default when using '/rtp'. You can change that region mapping in `worlds.yml` or by using `/rtp setWorld region:[]` 
+Only one region can be selected by default when using `/rtp`. You can change that region mapping in `worlds.yml` or by using `/rtp setWorld region:[]` 
 
 ### Multiple Worlds, Multiple Regions
 Same as above, there is one default region, so you need to make more. Follow above instructions for creating regions. 
 
-To create regions in other worlds, modify `world` in `regions.yml` or specify 'world:[]' in your 'setRegion' commands.
+To create regions in other worlds, modify `world` in `regions.yml` or specify `world:[]` in your `setRegion` commands.
 
-To call other regions from other worlds, modify 'worlds.yml' or use '/rtp setWorld region:[]'
+To call other regions from other worlds, modify `worlds.yml` or use `/rtp setWorld region:[]`
