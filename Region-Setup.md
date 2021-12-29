@@ -1,5 +1,5 @@
 ### Page Goal
-A main goal of this plugin is intuitive (idiot-proof) interaction, but a thorough understanding of this plugin's design is unsurprisingly rare.
+A main goal of this plugin is intuitive interaction, but a thorough understanding of this plugin's design is unsurprisingly rare.
 
 When using parameters that don't map to a known region, the plugin will instantiate a single-use region and start searching from scratch. If used for general teleportation, this can lead to unexpectedly long teleport times.
 
