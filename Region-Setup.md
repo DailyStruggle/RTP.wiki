@@ -9,11 +9,11 @@ The goal of this wiki page is to patch a knowledge gap and lay out some useful s
 
 With the `rtp.info` permission, you can check region and world settings for any regions and worlds you have access to.
 
-`/rtp info'
+`/rtp info`
 
-`/rtp info region:[]'
+`/rtp info region:[]`
 
-`/rtp info world:[]'
+`/rtp info world:[]`
 
 ###Single World, Single Region
 As the simplest configuration, there's only one place you want people to go to when they teleport randomly.
