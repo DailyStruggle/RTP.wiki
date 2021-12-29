@@ -15,14 +15,14 @@ With the `rtp.info` permission, you can check region and world settings for any 
 
 `/rtp info world:[]`
 
-###Single World, Single Region
+### Single World, Single Region
 As the simplest configuration, there's only one place you want people to go to when they teleport randomly.
 
 There's already a default region, and you can adjust it to your needs by editing `regions.yml` 
 
 or more simply by using `/rtp setRegion region:default [setting]:[value]` with any/all settings that you feel like adjusting, in any order.
 
-###Single World, Multiple Regions
+### Single World, Multiple Regions
 More regions means more configuration.
 
 You can create a new region by adding a section in `regions.yml` and copy/paste region configuration
@@ -33,7 +33,7 @@ To delete a region, remove it from `regions.yml`
 
 Only one region can be selected by default when using '/rtp'. You can change that region mapping in `worlds.yml` or by using `/rtp setWorld region:[]` 
 
-###Multiple Worlds, Multiple Regions
+### Multiple Worlds, Multiple Regions
 Same as above, there is one default region, so you need to make more. Follow above instructions for creating regions. 
 
 To create regions in other worlds, modify `world` in `regions.yml` or specify 'world:[]' in your 'setRegion' commands.
