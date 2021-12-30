@@ -20,7 +20,7 @@ just copy the address or use the hyperlink to auto-open it in github desktop
 `git clone []`
 
 ### setting a vm flag in intellij
-For currently unknown reasons, class access in dependencies is weird. A vm flag can be set in intellij settings to allow illegal access. It's deprecated but it works for now.
+For currently unknown reasons, class access in dependencies is weird. A vm flag can be set in intellij's maven settings to allow illegal access. It's deprecated but it works for now.
 
 ![vm flag location](https://i.imgur.com/EARuHRn.png)
 
