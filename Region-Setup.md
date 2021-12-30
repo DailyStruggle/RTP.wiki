@@ -20,7 +20,7 @@ As the simplest configuration, there's only one place you want people to go to w
 
 There's already a default region, and you can adjust it to your needs by editing `regions.yml` 
 
-or more simply by using `/rtp setRegion region:default [setting]:[value]` with any/all settings that you feel like adjusting, in any order.
+or somewhat more simply by using `/rtp setRegion region:default [setting]:[value]` with any/all settings that you feel like adjusting, in any order.
 
 ### Single World, Multiple Regions
 More regions means more configuration.
