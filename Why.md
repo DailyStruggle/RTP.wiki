@@ -6,7 +6,7 @@ I made this plugin originally to fix 2 major holes in RTP plugin design:
 
 2. Excessive rerolls and chunk loading
 
-    i.e. unpredictable time complexity, particularly when each selection requires chunk loading for placement, fixable with a better model that's compatible with placement memory.
+    i.e. unpredictable time complexity, particularly when each selection requires chunk loading prior to placement checking, fixable with a better model that's compatible with placement memory.
 
 ### Method 1
 A simplistic approach to picking a spot in a circle is to pick a random radius and a random angle. However, the result ends up looking a little like this: 
