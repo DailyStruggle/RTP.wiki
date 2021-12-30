@@ -11,6 +11,9 @@ to reference this code in a maven project, add the following to your pom.xml
 ```
 
 ### Custom Events
+RTP uses a number of custom events, allowing other plugins to listen in.
+
+e.g.
 * RandomSelectPlayerEvent
 * RandomSelectQueueEvent
 * LoadChunksPlayerEvent
@@ -19,11 +22,6 @@ to reference this code in a maven project, add the following to your pom.xml
 * RandomTeleportEvent
 * TeleportCancelEvent
 * TeleportCommandSuccessEvent
-
-### Getting a region by name
-```
-TeleportRegion teleportRegion = RTP.getRegion(String regionName)
-```
 
 ### Doing stuff on event
 In an event listener, reference any event getters and run necessary code.
@@ -44,6 +42,13 @@ and I register the listener normally in my main plugin file
 getServer().getPluginManager().registerEvents(new OnRandomTeleport(),this);
 ```
 
+
+### Getting a region by name
+You may want to reference or modify a specific region.
+
+```
+TeleportRegion teleportRegion = RTP.getRegion(String regionName)
+```
 
 ### Adding Location Checks
 This plugin keeps a list of method handles for location checking. You can also add arbitrary location checks from various plugins.
