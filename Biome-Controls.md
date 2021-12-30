@@ -18,7 +18,6 @@ biomes:
   - DEEP_COLD_OCEAN
   - DEEP_FROZEN_OCEAN
   - DEEP_LUKEWARM_OCEAN
-  - DEEP_WARM_OCEAN
   - DEEP_OCEAN
   - RIVER
   - THE_VOID
@@ -28,10 +27,8 @@ biomes:
   - SMALL_END_ISLANDS
   - FROZEN_RIVER
   - SNOWY_BEACH
-  - STONE_SHORE
+  - STONY_SHORE
   - SWAMP
-  - SWAMP_HILLS
-  - MUSHROOM_FIELD_SHORE
 ```
 
 ### 1.1.2 Manipulating Biome Rarity
@@ -52,7 +49,6 @@ or you can cut out specific biomes, e.g.
 biomeWhitelist: false
 biomes:
   - MUSHROOM_FIELDS
-  - MUSHROOM_FIELD_SHORE
 ```
 
 # 2.0 Biome Parameter
