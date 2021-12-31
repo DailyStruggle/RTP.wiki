@@ -5,6 +5,8 @@ When using parameters that don't map to a known region, the plugin will instanti
 
 The goal of this wiki page is to patch a knowledge gap and lay out some useful setup steps, depending on the experience desired.
 
+brackets signify a placeholder, e.g. `[region]` -> `nether`
+
 ### rtp info
 
 With the `rtp.info` permission, you can check region and world settings for any regions and worlds you have access to.
