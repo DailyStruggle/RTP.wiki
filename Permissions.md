@@ -1,6 +1,7 @@
 list:
 ```
-rtp.*:
+permissions:
+  rtp.*:
     description: access all rtp subcommands
     default: op
     children:
@@ -19,14 +20,25 @@ rtp.*:
       rtp.setWorld: true
       rtp.setRegion: true
       rtp.params: true
+      rtp.near: true
+      rtp.near.other: true
+      rtp.near.random: true
+      rtp.biome: true
+      rtp.biome.*: true
   rtp.see:
     description: allow player to tab for rtp commands
     default: true
   rtp.use:
     description: allow player to use /rtp
     default: true
+  rtp.free:
+    description: use /rtp for free
+    default: op
   rtp.reload:
     description: allow player to use /rtp reload
+    default: op
+  rtp.fill:
+    description: allow player to start fill tasks
     default: op
   rtp.noDelay:
     description: skip the teleport delay
@@ -37,6 +49,12 @@ rtp.*:
   rtp.noCooldown:
     description: skip the teleport cooldown
     default: op
+  rtp.delay:
+    description: placeholder for custom delay values
+    default: false
+  rtp.cooldown:
+    description: placeholder for custom cooldown values
+    default: false
   rtp.other:
     description: allow player to teleport another player.
     default: op
@@ -69,31 +87,67 @@ rtp.*:
   rtp.unqueued:
     description: if no locations are queued, generate a new location
     default: op
-  rtp.onEvent.*:
+  rtp.personalQueue:
+    description: reserve a next location for this player
+    default: false
+  rtp.onevent.*:
     description: inescapable chaos
     default: false
     children:
-      rtp.onEvent.join: true
-      rtp.onEvent.respawn: true
-      rtp.onEvent.changeWorld: true
-      rtp.onEvent.move: true
-      rtp.onEvent.teleport: true
-  rtp.onEvent.join:
+      rtp.onevent.join: true
+      rtp.onevent.respawn: true
+      rtp.onevent.changeWorld: true
+      rtp.onevent.move: true
+      rtp.onevent.teleport: true
+  rtp.onevent.join:
     description: randomly teleport player on every join
     default: false
-  rtp.onEvent.firstJoin:
+  rtp.onevent.firstJoin:
     description: randomly teleport player on player's first join
     default: false
-  rtp.onEvent.respawn:
+  rtp.onevent.respawn:
     description: randomly teleport player on respawn after death
     default: false
-  rtp.onEvent.changeWorld:
+  rtp.onevent.changeWorld:
     description: randomly teleport player upon changing worlds
     default: false
-  rtp.onEvent.move:
+  rtp.onevent.move:
     description: randomly teleport player on movement
     default: false
-  rtp.onEvent.teleport:
+  rtp.onevent.teleport:
     description: randomly teleport player on teleport, recursively
     default: false
+  rtp.near:
+    description: randomly teleport around your current position
+    default: op
+  rtp.near.free:
+    description: use the near parameter for free
+    default: op
+  rtp.near.random:
+    description: randomly teleport to a random player
+    default: op
+    children:
+      rtp.near: true
+  rtp.near.other:
+    description: randomly teleport around someone else
+    default: op
+    children:
+      rtp.near: true
+  rtp.near.notme:
+    description: don't let players teleport near me
+    default: op
+  rtp.biome:
+    description: teleport to any biome you have permission for
+    default: op
+  rtp.biome.free:
+    description: use the biome parameter for free
+    default: op
+  rtp.biome.*:
+    description: use any biome type
+    default: op
+    children:
+      rtp.biome: true
+  rtp.info:
+    description: see plugin info and settings
+    default: op
 ```
