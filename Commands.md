@@ -4,6 +4,7 @@ randomly teleport
 * region:[region] - teleport within a specific region
 * player:[player] - make a different player teleport
 * near:[player] - randomly teleport in a configured radius around another player
+* biome:[biome] - find a biome within a region
 * region parameters - make a temporary region to teleport the sender or specified player according to the given parameters, using default parameters where not defined 
 
 ### /rtp help 
@@ -31,4 +32,4 @@ load and check each chunk within the region, to learn bad placements and reduce 
 * todo: list subcommands
 * region:[region] - which region to fill
 
-    As learned data becomes useless if region settings change, any fill commands should be run after region configuration rather than before
+    As learned data becomes useless if region settings change, any fill commands should be run after region configuration
