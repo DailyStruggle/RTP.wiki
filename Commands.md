@@ -31,4 +31,4 @@ load and check each chunk within the region, to learn bad placements and reduce 
 * todo: list subcommands
 * region:[region] - which region to fill
 
-    As learned data becomes useless if region settings change, any fill commands should be run after region configuration
+    As learned data becomes useless if region settings change, any fill commands should be run after region configuration rather than before
