@@ -1,6 +1,6 @@
 Because common sense is not common, this page holds a set of examples of things that will cause problems with this plugin.
 
-DO NOT run the plugin for the first time on a production server with players online, as the plugin will likely not be configured correctly for your use case and may cause noticeable lag.
+DO NOT run the plugin for the first time on a production server, as the plugin will likely not be configured correctly for your use case and may cause noticeable lag. Do a test run on your PC.
 
 DO NOT mix plugins that use /wild or /rtp commands without resolving the command conflicts.
 
