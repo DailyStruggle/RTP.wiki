@@ -4,7 +4,9 @@ randomly teleport
 * region:[region] - teleport within a specific region
 * player:[player] - make a different player teleport
 * biome:[biome] - find a biome within a region
-* region parameters - make a temporary region to teleport the sender or specified player according to the given parameters, using default parameters where not defined. Subparameters depend on parameters provided and may change depending on types selected.
+* region parameters - make a temporary region to teleport the sender or specified player according to the given parameters, using default parameters where not defined. 
+
+Subparameters depend on parameters provided and may change depending on types selected.
 
 ### /rtp help 
 see commands that the user has permission for
