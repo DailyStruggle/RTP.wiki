@@ -37,6 +37,3 @@ double-click "package" and (after downloading all the dependencies) it should co
 and save the output to a "target" folder
 
 ![](https://i.imgur.com/zfMSes4.png)
-
-### Editing
-todo: nuanced code organizational info
