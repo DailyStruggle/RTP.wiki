@@ -69,4 +69,4 @@ This will allow placement in any of the given biomes.
 # 3.0 biomes in custom worlds
 Because of limitations in how bukkit currently resolves biomes, biome selection provided by RTP might not work correctly with custom biomes.
 
-As of 2.0.0, biome functions can be overridden using `BukkitRTPWorld.setBiomeGetter()` and `BukkitRTPWorld.setBiomesGetter()` to support custom biomes
+As of 2.0.0, biome functions can be overridden using `BukkitRTPWorld.setBiomeGetter()` and `BukkitRTPWorld.setBiomesGetter()` to support any/all custom biomes situationally
