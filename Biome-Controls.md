@@ -1,6 +1,6 @@
 (custom biomes not supported)
-# 1.0 config.yml
-config.yml contains an optional whitelist/blacklist, to be compared against a location/s biome before trying to load the chunk. This can be used for global regulation of biome placements.
+# 1.0 safety.yml
+safety.yml contains an optional whitelist/blacklist, to be compared against a location/s biome before trying to load the chunk. This can be used for global regulation of biome placements.
 
 ## 1.1 example uses
 here are some example use cases
@@ -52,19 +52,21 @@ biomes:
 ```
 
 # 2.0 Biome Parameter
-When using /rtp with the rtp.biome permission, there's the option of specifying a biome to teleport to 
+When using /rtp with the rtp.biome permission, there's the option of specifying a biome to teleport to, based on which biomes you have permission to access.
 
 ```
 /rtp biome:[biome]
 ```
 
-(todo: multiple biomes)
+As of 2.0.0, you can also select from multiple biomes, e.g.
 
-The selection algorithm will select a random location, then look up a nearest known location for the biome specified. If there is no known location for the biome, it will try a whole bunch of locations until it finds one or runs out of tries.
+```
+/rtp biome:[biome1],[biome2],[biome3]
+```
 
-For best results, running /rtp fill will locate every biome within a region (that isn't blacklisted).
+This will allow placement in any of the given biomes.
 
 # 3.0 biomes in custom worlds
-Because of limitations in how bukkit currently resolves biomes, biome selection within RTP might not work correctly with custom biomes. Where possible, it's preferable to use tools included with the world generator used.
+Because of limitations in how bukkit currently resolves biomes, biome selection provided by RTP might not work correctly with custom biomes.
 
-I look forward to supporting custom biomes in the future.
+As of 2.0.0, biome functions can be overridden using `BukkitRTPWorld.setBiomeGetter()` and `BukkitRTPWorld.setBiomesGetter()` to support custom biomes
