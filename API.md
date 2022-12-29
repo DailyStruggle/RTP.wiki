@@ -50,7 +50,7 @@ getServer().getPluginManager().registerEvents(new OnRandomTeleport(),this);
 You may want to reference or modify a specific region.
 
 ```
-Region region = Region getRegion(String regionName)
+Region region = RTP.selectionAPI.getRegion(String regionName)
 ```
 
 ### Adding Location Checks
