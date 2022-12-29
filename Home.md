@@ -12,7 +12,7 @@ e.g.
 * unique placements, so players can more easily find new places with fewer teleports and less exploration
 * optionally grow regions to add new area as space is used up
 * cache locations ahead of time on a timer
-* queue teleporting players to regulate performance
+* queue teleporting players by command input times
 
 A custom selection algorithm allows the plugin to step over learned placements rather than reroll, without affecting the random distribution. You can see more about the source algorithm here - https://github.com/DailyStruggle/RTP/wiki/Why
 
