@@ -11,10 +11,10 @@ randomly teleport
 see commands that the user has permission for
 
 ### /rtp reload
-reload regions and configuration files. Allow 5 seconds for propagation
+reload regions and configuration files. Allow 5 seconds for settings propagation
 
 ### /rtp update
-make or change region or world settings 
+make or change configuration files
 
 ### /rtp fill
 load and check each chunk within the region, to learn bad placements and reduce future rerolls
