@@ -7,6 +7,8 @@ Parsing happens on command, pre-teleport, and teleport.
 
 effect data can be cut off at any point, and the rest of the values will use defaults
 
+For optimal use, implement effects in a plugin, applying preset effects on event.
+
 ### Firework
 firework data has the following format: 
 
