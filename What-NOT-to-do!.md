@@ -6,5 +6,5 @@ DO NOT mix plugins that use /wild or /rtp commands without resolving the command
 
 DO NOT blacklist every biome (or whitelist 0 biomes), as it will break any attempt at teleportation and may cause major lag when teleporting.
 
-PLEASE read the configuration files in your RTP folder (also in this repository's resource folder) before asking for setup support. A lot of information is easily accessed and well described within the configuration files.
+PLEASE read the configuration files in your RTP folder (also visible in this repository's resource folder) before asking for setup support. A lot of information is easily accessed and well described within the configuration files.
 
