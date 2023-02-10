@@ -3,12 +3,11 @@ This page includes instructions for downloading and modifying the RTP plugin cor
 For making addons, it's easiest to reference RTP via maven rather than downloading this repository manually.
 
 ### Prerequisites
-* computer
-* internet connection
+* a computer
+* an internet connection
 * git or github desktop
 * Intellij IDEA
-* Java 16
-* vm flag --illegal-access=permit
+* Java 8
 
 ### Downloading the code
 I use github desktop for this, but git CLI (command line interface / bash / etc.) also works.
