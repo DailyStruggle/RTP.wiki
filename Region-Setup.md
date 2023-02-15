@@ -1,3 +1,5 @@
+Todo: update for v2 commands, add diagrams
+
 ### Page Goal
 A main goal of this plugin is intuitive interaction, so a thorough understanding of this plugin's design is unsurprisingly rare.
 
