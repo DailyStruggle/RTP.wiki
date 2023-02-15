@@ -20,6 +20,10 @@ modify configuration at runtime via commands.
 regions can be added or removed via this command, and all settings can be updated.
 
 ### /rtp fill
+(Generates chunks if necessary, iteration is not designed for perfect pregen)
+
+Resets region memory on start.
+
 load and check each chunk within the region, to learn bad placements and reduce future rerolls
 * todo: list subcommands
 * region:[region] - which region to fill
