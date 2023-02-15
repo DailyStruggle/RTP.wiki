@@ -20,7 +20,7 @@ modify configuration at runtime via commands.
 regions can be added or removed via this command, and all settings can be updated.
 
 ### /rtp fill
-(Generates chunks if necessary, iteration is not designed for perfect pregen)
+(Generates chunks if necessary, but the iteration used for shapes is not designed for perfect pregen)
 
 Resets region memory on start.
 
