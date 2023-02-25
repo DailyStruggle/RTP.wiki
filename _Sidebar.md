@@ -2,7 +2,7 @@
 <summary>Design</summary>
 <br>
 <details>
-<summary>%emsp;Origins</summary>
+<summary>%ensp;Origins</summary>
 <br>
 todo
 </details>
