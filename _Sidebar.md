@@ -1,7 +1,7 @@
 <details>
 <summary>Design</summary>
 <br>
-&nbsp;&nbsp;
+  
 <details>
 <summary>Origins</summary>
 <br>
