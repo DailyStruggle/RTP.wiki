@@ -1,11 +1,13 @@
 <details>
 <summary>Design</summary>
 <br>
+<pre>
 <details>
-<summary>%nbsp;%nbsp;%nbsp;%nbsp;Origins</summary>
+<summary>Origins</summary>
 <br>
 todo
 </details>
+</pre>
 <details>
 <summary>%emsp;Behavior</summary>
 <br>
