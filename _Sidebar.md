@@ -2,12 +2,12 @@
 <summary>Design</summary>
 <br>
 <details>
-<summary>    Origins</summary>
+<summary>%emsp;Origins</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Behavior</summary>
+<summary>%emsp;Behavior</summary>
 <br>
 todo
 </details>
@@ -17,17 +17,17 @@ todo
 <summary>Setup</summary>
 <br>
 <details>
-<summary>    Configuration</summary>
+<summary>%emsp;Configuration</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Permissions</summary>
+<summary>%emsp;Permissions</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Fill</summary>
+<summary>%emsp;Fill</summary>
 <br>
 todo
 </details>
@@ -37,12 +37,12 @@ todo
 <summary>Usage</summary>
 <br>
 <details>
-<summary>    Commands</summary>
+<summary>%emsp;Commands</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Structure</summary>
+<summary>%emsp;Structure</summary>
 <br>
 todo
 </details>
@@ -51,27 +51,27 @@ todo
 <summary>Development</summary>
 <br>
 <details>
-<summary>    Structure</summary>
+<summary>%emsp;Structure</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Commands</summary>
+<summary>%emsp;Commands</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Events</summary>
+<summary>%emsp;Events</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Reflection</summary>
+<summary>%emsp;Reflection</summary>
 <br>
 todo
 </details>
 <details>
-<summary>    Events</summary>
+<summary>%emsp;Events</summary>
 <br>
 todo
 </details>
