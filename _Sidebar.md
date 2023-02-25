@@ -1,8 +1,7 @@
 <details>
 <summary>Design</summary>
 <br>
-  
-<details>
+&nbsp;&nbsp;<details>
 <summary>Origins</summary>
 <br>
 todo
