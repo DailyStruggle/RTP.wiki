@@ -3,7 +3,9 @@
 <pre>
 <details>
 <summary>Origins</summary>
-todo
+<pre>
+[Why](https://github.com/DailyStruggle/RTP/wiki/Why)
+</pre>
 </details>
 <details>
 <summary>Behavior</summary>
