@@ -2,12 +2,12 @@
 <summary>Design</summary>
 <br>
 <details>
-<summary>Origins</summary>
+<summary>    Origins</summary>
 <br>
 todo
 </details>
 <details>
-<summary>  Behavior</summary>
+<summary>    Behavior</summary>
 <br>
 todo
 </details>
@@ -17,17 +17,17 @@ todo
 <summary>Setup</summary>
 <br>
 <details>
-<summary>  Configuration</summary>
+<summary>    Configuration</summary>
 <br>
 todo
 </details>
 <details>
-<summary>  Permissions</summary>
+<summary>    Permissions</summary>
 <br>
 todo
 </details>
 <details>
-<summary>  Fill</summary>
+<summary>    Fill</summary>
 <br>
 todo
 </details>
@@ -37,12 +37,12 @@ todo
 <summary>Usage</summary>
 <br>
 <details>
-<summary>  Commands</summary>
+<summary>    Commands</summary>
 <br>
 todo
 </details>
 <details>
-<summary>  Structure</summary>
+<summary>    Structure</summary>
 <br>
 todo
 </details>
@@ -51,29 +51,28 @@ todo
 <summary>Development</summary>
 <br>
 <details>
-<summary>  Structure</summary>
+<summary>    Structure</summary>
 <br>
 todo
 </details>
 <details>
-<summary>  Commands</summary>
+<summary>    Commands</summary>
 <br>
 todo
 </details>
 <details>
-<summary>Events</summary>
+<summary>    Events</summary>
 <br>
 todo
 </details>
 <details>
-<summary>Reflection</summary>
+<summary>    Reflection</summary>
 <br>
 todo
 </details>
 <details>
-<summary>Events</summary>
+<summary>    Events</summary>
 <br>
 todo
 </details>
-
 </details>
