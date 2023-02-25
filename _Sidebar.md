@@ -31,7 +31,7 @@ todo
 <br>
 todo
 </details>
-</details
+</details>
 
 <details>
 <summary>Usage</summary>
