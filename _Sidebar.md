@@ -4,7 +4,7 @@
 <details>
 <summary>Origins</summary>
 <pre>
-<a href="[url](https://github.com/DailyStruggle/RTP/wiki/Why)">Why</a>
+<a href="https://github.com/DailyStruggle/RTP/wiki/Why">Why</a>
 </pre>
 </details>
 <details>
