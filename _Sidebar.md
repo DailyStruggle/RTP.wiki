@@ -8,7 +8,7 @@
 todo
 </details>
 <details>
-<summary>%emsp;Behavior</summary>
+<summary>Behavior</summary>
 <br>
 todo
 </details>
