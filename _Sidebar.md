@@ -7,12 +7,12 @@
 <br>
 todo
 </details>
-</pre>
 <details>
 <summary>%emsp;Behavior</summary>
 <br>
 todo
 </details>
+</pre>
 </details>
 
 <details>
