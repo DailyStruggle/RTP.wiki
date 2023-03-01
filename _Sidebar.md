@@ -15,8 +15,8 @@ todo
 </details>
 
 <details>
-<pre>
 <summary>Setup</summary>
+<pre>
 <details>
 <summary>Configuration</summary>
 todo
