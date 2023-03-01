@@ -54,7 +54,7 @@ todo
 todo
 </details>
 <details>
-<summary>Depend/summary>
+<summary>Depend</summary>
 todo
 </details>
 <details>
