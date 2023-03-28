@@ -14,19 +14,21 @@ config.yml contains basic settings that don't fit elsewhere, like global warmup 
 
 ### economy.yml
 
-todo, low priority
+price related global settings, implemented through Vault
 
 ### logging.yml
 
-todo, low priority
+enable/disable several hardcoded logs
 
 ### messages.yml
 
-todo, low priority
+change plugin messages
+
+supports bukkit color codes, hex color codes, and PlaceholderAPI placeholders
 
 ### performance.yml
 
-todo, low priority
+fine-tuning plugin behaviors for faster or slower servers, as well as some extra functions that could be time consuming
 
 ### safety.yml
 
