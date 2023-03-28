@@ -25,3 +25,5 @@ Like JakesRTP, I've added a location cache system to RTP, which operates at a co
 Unlike JakesRTP, selected chunks are forceloaded until used in order to achieve millisecond response times on commands. The cost of 10-100 extra chunks is equivalent to less than 1 online player, so I consider the cost acceptable.
 
 To resolve the possibility of changes to the chunk between selection and usage, a second safety check runs when the location is picked up from the cache.
+
+RTP also adds player queues, operating at cache rate, to prevent overlapping selection tasks by default. That means that `RTP` cannot easily be used to ddos the server via chunk loading.
