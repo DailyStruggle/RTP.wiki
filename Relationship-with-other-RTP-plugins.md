@@ -26,4 +26,4 @@ Unlike JakesRTP, selected chunks are forceloaded until used in order to achieve 
 
 To resolve the possibility of changes to the chunk between selection and usage, a second safety check runs when the location is picked up from the cache.
 
-RTP also adds player queues, operating at cache rate, to prevent overlapping selection tasks by default. That means that `RTP` cannot easily be used to ddos the server via chunk loading.
+RTP also adds player queues, operating at cache rate, to prevent overlapping selection tasks by default. That means that `/rtp` cannot easily be used to ddos the server via chunk loading.
