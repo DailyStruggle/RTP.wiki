@@ -32,7 +32,7 @@ for fine-tuning plugin behaviors for faster or slower servers, as well as some e
 
 ### safety.yml
 
-controls placement validation behaviors, such as valid/invalid biomes, checking for invalid blocks within a cube, and creating a platform to prevent falling or suffocation
+controls placement validation and correction behaviors, such as valid/invalid biomes, checking for invalid blocks within a cube, and creating a platform to prevent falling or suffocation
 
 ### /worlds/
 
