@@ -18,7 +18,7 @@ RTP uses more complex mathematical concepts to map and recall bad selections in 
 RTP also approximates both exponential distributions and gaussian distributions.
 
 ### Background Processing and memory
-BetterRTP currently has some difficulty with an attempted queue system. It also has quite a few extraneous time costs between command and teleportation, which I personally notice often. The dev seems to prefer file interactions to memory allocation, but I prefer the opposite. This is reflected by some differences in timings and memory usage.
+BetterRTP currently (as of early 2023) has some difficulty with an attempted queue system. It also has quite a few extraneous time costs between command and teleportation, which I personally notice often. The dev seems to prefer file interactions to memory allocation, but I prefer the opposite. This is reflected by some differences in timings and memory usage.
 
 Like JakesRTP, I've added a location cache system to RTP, which operates at a configurable rate defined in performance.yml and capped per-region.
 
