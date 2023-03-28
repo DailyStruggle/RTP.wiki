@@ -28,11 +28,11 @@ supports bukkit color codes, hex color codes, and PlaceholderAPI placeholders
 
 ### performance.yml
 
-fine-tuning plugin behaviors for faster or slower servers, as well as some extra functions that could be time consuming
+for fine-tuning plugin behaviors for faster or slower servers, as well as some extra functions that could be time consuming
 
 ### safety.yml
 
-todo, low priority
+controls placement validation behaviors, such as valid/invalid biomes, checking for invalid blocks within a cube, and creating a platform to prevent falling or suffocation
 
 ### /worlds/
 
