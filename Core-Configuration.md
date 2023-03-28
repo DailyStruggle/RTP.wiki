@@ -12,13 +12,23 @@ config.yml contains basic settings that don't fit elsewhere, like global warmup 
 
 ### economy.yml
 
+todo, low priority
+
 ### logging.yml
+
+todo, low priority
 
 ### messages.yml
 
+todo, low priority
+
 ### performance.yml
 
+todo, low priority
+
 ### safety.yml
+
+todo, low priority
 
 ### /worlds/
 
