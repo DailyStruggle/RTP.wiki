@@ -1,6 +1,4 @@
-todo - describe each configuration file in /rtp/
-
-Copies of the default config files can be found in the [resources directory](https://github.com/DailyStruggle/RTP/tree/V2/src/main/resources)
+Copies of the config files can be found in the [resources directory](https://github.com/DailyStruggle/RTP/tree/V2/src/main/resources)
 
 lang files, created at runtime, are intended to allow remapping of configuration names and thereby provide support for language packs without code changes, though it's mostly untested
 
