@@ -6,6 +6,9 @@
 <pre>
 <b><a href="https://github.com/DailyStruggle/RTP/wiki/Why">Why</a></b>
 </pre>
+<pre>
+<b><a href="https://github.com/DailyStruggle/RTP/wiki/Relationship-with-other-RTP-plugins">Relationship with other RTP plugins</a></b>
+</pre>
 </details>
 <details>
 <summary>Behavior</summary>
