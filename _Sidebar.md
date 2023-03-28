@@ -22,7 +22,9 @@ todo
 <pre>
 <details>
 <summary>Configuration</summary>
-todo
+<pre>
+<b><a href="https://github.com/DailyStruggle/RTP/wiki/Core-Configuration">Core Configuration (summary)</a></b>
+</pre>
 </details>
 <details>
 <summary>Permissions</summary>
