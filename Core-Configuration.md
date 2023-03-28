@@ -14,7 +14,7 @@ config.yml contains basic settings that don't fit elsewhere, like global warmup 
 
 ### economy.yml
 
-price related global settings, implemented through Vault
+price related global settings, depends on `Vault` as an economy interface
 
 ### logging.yml
 
