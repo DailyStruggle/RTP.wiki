@@ -6,7 +6,7 @@ lang files, created at runtime, are intended to allow remapping of configuration
 
 plugin.yml describes commands and permissions. Bukkit picks these up at plugin enable.
 
-This file is viewable within the plugin jar or in this repository under /resources/
+This file is viewable within the plugin jar or in this repository via the link above
 
 ### config.yml
 
