@@ -6,6 +6,8 @@ lang files, created at runtime, are intended to allow remapping of configuration
 
 plugin.yml describes commands and permissions. Bukkit picks these up at plugin enable.
 
+This file is viewable within the plugin jar or in this repository under /resources/
+
 ### config.yml
 
 config.yml contains basic settings that don't fit elsewhere, like global warmup and cooldown times and which commands to run after teleporting
