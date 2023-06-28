@@ -25,6 +25,9 @@ todo
 <pre>
 <b><a href="https://github.com/DailyStruggle/RTP/wiki/Core-Configuration">Core Configuration (summary)</a></b>
 </pre>
+<pre>
+<b><a href="https://github.com/DailyStruggle/RTP/wiki/Typical-Configuration-Order">Typical configuration order</a></b>
+</pre>
 </details>
 <details>
 <summary>Permissions</summary>
