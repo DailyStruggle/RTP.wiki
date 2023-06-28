@@ -26,9 +26,13 @@ change plugin messages
 
 supports bukkit color codes, hex color codes, and PlaceholderAPI placeholders
 
+Each color format is demonstrated in various messages throughout the file. Please read this file before requesting support for formatting.
+
 ### performance.yml
 
-for fine-tuning plugin behaviors for faster or slower servers, as well as some extra functions that could be time consuming
+for fine-tuning plugin behaviors for faster or slower servers, as well as some extra functions that could be time consuming.
+
+note - this file should be edited on a case by case basis, as operators with poor reading comprehension could easily break the server via effective ddos if the settings are misused.
 
 ### safety.yml
 
