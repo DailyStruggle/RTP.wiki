@@ -11,7 +11,9 @@ All location selection is handled within region objects. If a region is not supp
 
 Once a region is obtained, RTP executes a sequence of tasks for selection, loading, teleportation, then cleanup. 
 
-Selection results may be supplied by a region's cache (filled asynchronously), which allows immediate execution of `SetupTeleport` to get to `LoadChunks`. If chunks are already loaded, then `LoadChunks` may immediately execute `DoTeleport`. This behavior can result in teleportation within milliseconds, on the condition that locations have already been prepared and additional chunks don't need to be loaded immediately.
+Selection results may be supplied by a region's cache (filled asynchronously), which allows immediate execution of `SetupTeleport` to get to `LoadChunks`. If chunks are already loaded, then `LoadChunks` may immediately execute `DoTeleport`. This behavior can result in teleportation within milliseconds, on the condition that locations have already been prepared and additional chunks don't need to be loaded immediately. 
+
+There are additional behaviors not noted in the diagram, such as secondary placement validation and player messaging, left out to keep the core design clear.
 
 ## Caching behavior
 
