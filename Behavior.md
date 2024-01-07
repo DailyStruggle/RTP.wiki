@@ -19,6 +19,6 @@ On each gametick, an async task will be spawned. During this task, RTP will deci
 
 It's important to note that the number of locations that may be held on a server is proportional to the summ of all cacheCap values and all players with rtp.personalQueue permission
 
-Just like with commands, caching will log when it fails to select a location. A lot of these logs (e.g. more than one per second) usually indicates improper configuration or broken world generation.
+Just like with commands, caching will log when it fails to select a location. A lot of these logs (e.g. more than one per second) usually indicates broken configuration or world generation.
 
 todo - draw this
