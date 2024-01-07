@@ -13,6 +13,8 @@ Once a region is obtained, RTP executes a sequence of tasks for selection, loadi
 
 Selection results may be supplied by a region's cache (filled asynchronously), which allows immediate execution of `SetupTeleport` to get to `LoadChunks`. If chunks are already loaded, then `LoadChunks` may immediately execute `DoTeleport`. This behavior can result in teleportation within milliseconds, on the condition that locations have already been prepared and additional chunks don't need to be loaded immediately. 
 
+Once DoTeleport is executed, all remaining tasks are invisible to the player, so tasks like cleanup can be run later when timings allow.
+
 There are additional behaviors not noted in the diagram, such as secondary placement validation and player messaging, left out to keep the core design clear.
 
 ## Caching behavior
