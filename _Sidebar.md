@@ -12,7 +12,7 @@
 </details>
 <details>
 <summary>Behavior</summary>
-todo
+<b><a href="https://github.com/DailyStruggle/RTP/wiki/Behavior">Behavior</a></b>
 </details>
 </pre>
 </details>
