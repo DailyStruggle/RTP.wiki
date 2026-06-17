@@ -1,31 +1,43 @@
-### /rtp 
-randomly teleport
-* world:[world] - teleport within a world's default region
-* region:[region] - teleport within a specific region
-* player:[player] - make a different player teleport
-* biome:[biome] - find a biome within a region
-* region parameters - make a temporary region to teleport the sender or specified player according to the given parameters, using default parameters where not defined. 
+All RTP features are subcommands of `/rtp` (alias `/wild`). Parameters are passed in `key=value` form and can be combined freely. Multiple values for one parameter are comma-separated (`key=a,b,c`). Tab-completion is available for every parameter and reflects live server state.
 
-Subparameters depend on parameters provided and may change depending on types selected.
+> Syntax note: the parameter separator is `=` (e.g. `region=mining`). The older `:` separator is no longer accepted - a bare `region:mining` token is treated as an unknown subcommand. A `:` is still allowed *inside* a value, e.g. a namespaced biome id `biome=minecraft:badlands`.
 
-### /rtp help 
-see commands that the user has permission for
+A more exhaustive reference lives in [docs/admin/COMMANDS.md](https://github.com/DailyStruggle/RTP/blob/V3/docs/admin/COMMANDS.md). This page is the quick overview.
 
-### /rtp reload
-reload regions and configuration files. Allow 5 seconds for settings propagation
+### /rtp
+Randomly teleport.
+* `world=[world]` - teleport within a world's default region
+* `region=[region]` - teleport within a specific region
+* `player=[player]` - teleport a different (online) player
+* `biome=[biome]` - restrict the destination to one or more biomes (comma-separate for multiple, e.g. `biome=PLAINS,FOREST`)
+* `shape=[shape]` / `vert=[vert]` - override the region's shape/vertical adjustor for this one teleport (requires `rtp.params`)
+* `worldBorderOverride=[true|false]` - use the server world border as the shape for this teleport
+* `toggletargetperms=[true|false]` - evaluate cooldown/delay/economy against the target instead of the sender
 
-### /rtp update
-modify configuration at runtime via commands.
+Parameter teleports build a temporary, single-use region from an existing one, so they search from scratch and bypass the cache. Prefer pre-configured regions for everyday `/rtp`.
 
-regions can be added or removed via this command, and all settings can be updated.
+### /rtp menu
+Open the interactive, click-driven menu (front page for players, admin panel for operators). See the [Menu](https://github.com/DailyStruggle/RTP/wiki/Menu) page.
 
-### /rtp fill
-(Generates chunks if necessary, but the iteration used for shapes is not designed for perfect pregen)
+### /rtp help
+See the clickable, permission-filtered list of subcommands the sender can use.
 
-Resets region memory on start.
+### /rtp reload [config]
+Reload all configuration files, or a single file/group by name (e.g. `reload regions`, `reload performance`). Allow a moment for settings to propagate.
 
-load and check each chunk within the region, to learn bad placements and reduce future rerolls
-* todo: list subcommands
-* region:[region] - which region to fill
+### /rtp config <file> <key>=<value> [...]
+Read and write configuration keys at runtime. Each write is atomic and the affected file is reloaded automatically, so `/rtp reload` is only needed after hand-edits on disk. Supports `view`, list `add=`/`remove=` operators, and a `--dry-run` flag. (Replaces the older `/rtp update`.)
 
-    As learned data becomes useless if region settings change, any fill commands should be run after region configuration
+### /rtp scan [start|resume|pause|cancel|reset] [region=[region]]
+Pre-scan a region to build its persistent spatial memory (the bad-location map), so future teleports skip known-unsafe coordinates. A bare `/rtp scan` resumes (or starts) a scan. Runs asynchronously and never blocks the main thread. (Replaces the older `/rtp fill`.)
+
+Because learned data becomes useless if region settings change, run scans only after region configuration is finalized.
+
+### /rtp info [world=[world]|region=[region]]
+Show loaded worlds, permanent regions, queue statistics, and learned-state summaries.
+
+### /rtp version (alias /rtp about)
+Show plugin and server identity.
+
+### /rtp test stress player=[player] [iterations=N] [intervalTicks=T] [region=[region]]
+Operator self-test: drive a player repeatedly through the real `/rtp` pipeline.

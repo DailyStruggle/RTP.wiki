@@ -1,153 +1,63 @@
-list:
-```
-permissions:
-  rtp.*:
-    description: access all rtp subcommands
-    default: op
-    children:
-      rtp.see: true
-      rtp.use: true
-      rtp.reload: true
-      rtp.noCooldown: true
-      rtp.noDelay: true
-      rtp.noDelay.chunks: true
-      rtp.other: true
-      rtp.notme: true
-      rtp.world: true
-      rtp.worlds.*: true
-      rtp.region: true
-      rtp.regions.*: true
-      rtp.setWorld: true
-      rtp.setRegion: true
-      rtp.params: true
-      rtp.near: true
-      rtp.near.other: true
-      rtp.near.random: true
-      rtp.biome: true
-      rtp.biome.*: true
-  rtp.see:
-    description: allow player to tab for rtp commands
-    default: true
-  rtp.use:
-    description: allow player to use /rtp
-    default: true
-  rtp.free:
-    description: use /rtp for free
-    default: op
-  rtp.reload:
-    description: allow player to use /rtp reload
-    default: op
-  rtp.fill:
-    description: allow player to start fill tasks
-    default: op
-  rtp.noDelay:
-    description: skip the teleport delay
-    default: op
-  rtp.noDelay.chunks:
-    description: skip chunk loading
-    default: op
-  rtp.noCooldown:
-    description: skip the teleport cooldown
-    default: op
-  rtp.delay:
-    description: placeholder for custom delay values
-    default: false
-  rtp.cooldown:
-    description: placeholder for custom cooldown values
-    default: false
-  rtp.other:
-    description: allow player to teleport another player.
-    default: op
-  rtp.notme:
-    description: don't let player be teleported by someone else.
-    default: op
-  rtp.world:
-    description: allow player to specify any world they have permission for
-    default: op
-  rtp.worlds.*:
-    description: allow player to teleport to any world from any world
-    default: op
-  rtp.region:
-    description: allow player to specify any region they have permission for
-    default: op
-  rtp.regions.*:
-    description: allow player to teleport to any region
-    default: op
-  rtp.setWorld:
-    description: allow player to update rtp settings for each world
-    default: op
-  rtp.setRegion:
-    description: allow player to update rtp settings for each region
-    default: op
-  rtp.params:
-    description: allow player to use custom parameters for their teleport
-    default: op
-    children:
-      rtp.unqueued: true
-  rtp.unqueued:
-    description: if no locations are queued, generate a new location
-    default: op
-  rtp.personalQueue:
-    description: reserve a next location for this player
-    default: false
-  rtp.onevent.*:
-    description: inescapable chaos
-    default: false
-    children:
-      rtp.onevent.join: true
-      rtp.onevent.respawn: true
-      rtp.onevent.changeWorld: true
-      rtp.onevent.move: true
-      rtp.onevent.teleport: true
-  rtp.onevent.join:
-    description: randomly teleport player on every join
-    default: false
-  rtp.onevent.firstJoin:
-    description: randomly teleport player on player's first join
-    default: false
-  rtp.onevent.respawn:
-    description: randomly teleport player on respawn after death
-    default: false
-  rtp.onevent.changeWorld:
-    description: randomly teleport player upon changing worlds
-    default: false
-  rtp.onevent.move:
-    description: randomly teleport player on movement
-    default: false
-  rtp.onevent.teleport:
-    description: randomly teleport player on teleport, recursively
-    default: false
-  rtp.near:
-    description: randomly teleport around your current position
-    default: op
-  rtp.near.free:
-    description: use the near parameter for free
-    default: op
-  rtp.near.random:
-    description: randomly teleport to a random player
-    default: op
-    children:
-      rtp.near: true
-  rtp.near.other:
-    description: randomly teleport around someone else
-    default: op
-    children:
-      rtp.near: true
-  rtp.near.notme:
-    description: don't let players teleport near me
-    default: op
-  rtp.biome:
-    description: teleport to any biome you have permission for
-    default: op
-  rtp.biome.free:
-    description: use the biome parameter for free
-    default: op
-  rtp.biome.*:
-    description: use any biome type
-    default: op
-    children:
-      rtp.biome: true
-  rtp.info:
-    description: see plugin info and settings
-    default: op
-```
+RTP defines its permissions in `plugin.yml` (and a few dynamic nodes, e.g. per-world / per-biome names, at runtime). Node names are case-insensitive. The authoritative, always-current list is in [plugin.yml](https://github.com/DailyStruggle/RTP/blob/V3/rtp-plugin/src/main/resources/plugin.yml); a fuller table with descriptions is in [docs/admin/COMMANDS.md](https://github.com/DailyStruggle/RTP/blob/V3/docs/admin/COMMANDS.md#full-permission-reference).
+
+### Baseline (default: true)
+| Node | Grants |
+|---|---|
+| `rtp.see` | See RTP messages and tab `/rtp` |
+| `rtp.use` | Use `/rtp` to teleport yourself |
+| `rtp.version` | Use `/rtp version` (alias `/rtp about`) |
+
+### Bypasses & targeting (default: op)
+| Node | Grants |
+|---|---|
+| `rtp.free` | Bypass economy charges |
+| `rtp.noCooldown` | Bypass teleport cooldown |
+| `rtp.noDelay` | Bypass teleport delay |
+| `rtp.noDelay.chunks` | Bypass chunk-load delay |
+| `rtp.noCancel` | Prevent teleport from being cancelled |
+| `rtp.other` | Teleport another player with `player=<name>` |
+| `rtp.notme` | Make yourself untargetable by others' `/rtp player=<name>` (console is exempt) |
+| `rtp.world`, `rtp.worlds.*` | Use `world=` / target any world |
+| `rtp.region`, `rtp.regions.*` | Use `region=` / target any region |
+| `rtp.servers.*` | Target a region on any networked backend (network mode) |
+| `rtp.params` | Override `shape` / `vert` / `worldBorderOverride` (implies `rtp.unqueued`) |
+| `rtp.unqueued` | Generate a fresh location when none are queued |
+| `rtp.biome`, `rtp.biome.*`, `rtp.biome.free` | Use the `biome=` parameter |
+
+### Admin tooling (default: op)
+| Node | Grants |
+|---|---|
+| `rtp.reload` | `/rtp reload` |
+| `rtp.config` | `/rtp config` (legacy alias = `rtp.config.view` + `rtp.config.set`) |
+| `rtp.config.view` / `rtp.config.set` / `rtp.config.set.<section>` | Scoped read / write of config files |
+| `rtp.scan` | All `/rtp scan` subcommands |
+| `rtp.test` | `/rtp test` runtime-test subcommands |
+| `rtp.info` | `/rtp info` |
+| `rtp.admin` | DRM/licensing info in `/rtp info`; umbrella over reload/config/scan/info |
+| `rtp.*` | Aggregate; grants the full tree above |
+
+### Interactive menu
+| Node | Grants |
+|---|---|
+| `rtp.menu` | Open and use `/rtp menu` (see [Menu](https://github.com/DailyStruggle/RTP/wiki/Menu)) |
+| `rtp.menu.admin` | Show the admin panel instead of the player picker rows |
+| `rtp.config.view` | The config-editor row / config browsing within the menu |
+
+### Auto-RTP on events (default: false)
+Grant carefully - these teleport players automatically.
+| Node | Triggers RTP on |
+|---|---|
+| `rtp.onevent.join` | every join |
+| `rtp.onevent.firstjoin` | first join only |
+| `rtp.onevent.respawn` | respawn after death |
+| `rtp.onevent.changeworld` | changing worlds |
+| `rtp.onevent.move` | movement |
+| `rtp.onevent.teleport` | teleport (recursive) |
+| `rtp.onevent.*` | all of the above |
+
+### Per-player queue (default: false)
+| Node | Grants |
+|---|---|
+| `rtp.personalqueue` | Reserve a pre-warmed location for this player |
+
+> Each player with `rtp.personalqueue` increases the number of locations the server keeps in memory, on top of every region's `cacheCap`. Grant it deliberately.

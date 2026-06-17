@@ -19,10 +19,8 @@ There are additional behaviors not noted in the diagram, such as secondary place
 
 ## Caching behavior
 
-On each gametick, an async task will be spawned. During this task, RTP will decide whether to execute a selection task for a region (region calls are divided across a time period supplied by configuration). The currently selected region may perform operations to find a valid location, or it may idle (do nothing) if its cache has reached its cacheCap value and no players have a personalQueue permission. 
+On each gametick, an async task will be spawned. During this task, RTP will decide whether to execute a selection task for a region (region calls are divided across a time period supplied by configuration). The currently selected region may perform operations to find a valid location, or it may idle (do nothing) if its cache has reached its cacheCap value and no players have the `rtp.personalqueue` permission. 
 
-It's important to note that the number of locations that may be held on a server is proportional to the summ of all cacheCap values and all players with rtp.personalQueue permission
+It's important to note that the number of locations that may be held on a server is proportional to the sum of all cacheCap values and all players with the `rtp.personalqueue` permission.
 
 Just like with commands, caching will log when it fails to select a location. A lot of these logs (e.g. more than one per second) usually indicates broken configuration or world generation.
-
-todo - draw this

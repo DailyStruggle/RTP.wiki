@@ -1,38 +1,39 @@
-This page includes instructions for downloading and modifying the RTP plugin core.
+This page covers building the RTP plugin from source.
 
-For making addons, it's easiest to reference RTP via maven rather than downloading this repository manually.
+For writing addons it is easier to depend on RTP via a build tool (see the [API](https://github.com/DailyStruggle/RTP/wiki/API) page) than to clone and build the whole repository.
 
 ### Prerequisites
-* a computer
-* an internet connection
-* git or github desktop
-* Intellij IDEA
-* Java 8
+* Git
+* JDK 21 or newer (required - see the build scripts)
+* A JVM-friendly IDE such as IntelliJ IDEA (optional but recommended)
 
-### Downloading the code
-I use github desktop for this, but git CLI (command line interface / bash / etc.) also works.
+The repository uses the Gradle wrapper, so you do **not** need a system-wide Gradle install.
 
-just copy the address or use the hyperlink to auto-open it in github desktop
+### Getting the code
+```
+git clone https://github.com/DailyStruggle/RTP.git
+cd RTP
+```
 
-![clone this](https://imgur.com/9VrW9lq.png)
+### Building
+RTP is a multi-module Gradle project (core, api, plugin, and the per-platform adapters under `platforms/`). Build everything with the wrapper:
 
-`git clone []`
+```
+./gradlew build          # Linux/macOS
+gradlew.bat build        # Windows
+```
 
-### compiling
-Assuming you already have the repository and intellij, open the RTP folder as an intellij project.
+The assembled plugin/mod jars are written to each module's `build/libs/` directory (for the Bukkit-family jar, `rtp-plugin/build/libs/`).
 
-![](https://i.imgur.com/fzX3jT7.png)
+To build a single module or run a subset of tests:
 
-![The project should look something like this](https://i.imgur.com/hVPvtw0.png)
+```
+./gradlew :rtp-plugin:build
+./gradlew :rtp-core:test
+./gradlew :rtp-plugin:test --tests "*LocaleParityTest*"
+```
 
-There should be a maven interface/menu on the right. Open it and navigate to "package"
+### Opening in IntelliJ
+Open the `RTP` folder as a project; IntelliJ will detect the Gradle build and import all modules automatically. Use the Gradle tool window (or the run configurations) to build and test.
 
-![](https://i.imgur.com/gRfHCWq.png)
-
-double-click "package" and (after downloading all the dependencies) it should compile automatically
-
-![](https://i.imgur.com/ALtRewd.png)
-
-and save the output to a "target" folder
-
-![](https://i.imgur.com/zfMSes4.png)
+> Note: this is an open development tree. See [`CONTRIBUTING.md`](https://github.com/DailyStruggle/RTP/blob/V3/CONTRIBUTING.md) and the docs under [`docs/dev/`](https://github.com/DailyStruggle/RTP/tree/V3/docs/dev) before submitting changes.

@@ -1,68 +1,80 @@
-### Reference as a Maven Dependency
-to reference this code in a maven project, add the following to your pom.xml
+RTP exposes two integration surfaces:
 
+- a **platform-agnostic addon SPI** (`rtp-api` + `rtp-core`) that runs on every platform (Bukkit/Paper/Folia, Fabric, NeoForge), and
+- a set of **Bukkit events** for Bukkit-family plugins.
+
+### Referencing RTP as a dependency
+RTP is a multi-module Gradle project published on JitPack. Depend on the modules you need (`rtp-api` for the SPI, `rtp-core` for core types):
+
+Gradle:
 ```
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+dependencies {
+    compileOnly 'com.github.DailyStruggle.RTP:rtp-api:VERSION'
+    compileOnly 'com.github.DailyStruggle.RTP:rtp-core:VERSION'
+}
+```
+
+Maven:
+```
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
 <dependency>
-    <groupId>io.github.dailystruggle</groupId>
-    <artifactId>RTP</artifactId>
-    <version>INSERT_VERSION</version>
+    <groupId>com.github.DailyStruggle.RTP</groupId>
+    <artifactId>rtp-api</artifactId>
+    <version>VERSION</version>
     <scope>provided</scope>
 </dependency>
 ```
 
-### Custom Events
-RTP uses a number of custom spigot events, allowing other plugins to listen in.
+Use a release tag (e.g. `3.0.1`) or a commit hash for `VERSION`. See [docs/dev/PUBLISHING.md](https://github.com/DailyStruggle/RTP/blob/V3/docs/dev/PUBLISHING.md).
+
+### Platform-agnostic addons (recommended)
+Implement `io.github.dailystruggle.rtp.api.addon.RTPAddon` and ship a `META-INF/services` entry; RTP discovers it via `ServiceLoader` on every platform - no Bukkit plugin loader required. From `onLoad()` you can:
+
+- register a config file (`RTP.configs.putParser(...)`, re-register on `Configs.onReload(...)`),
+- contribute an async location verifier via `RTPAPI.hooks().verifiers().register(coords -> ...)` (the platform-neutral replacement for `Region.addGlobalRegionVerifier`; see ADR-026),
+- observe lifecycle via `TeleportPipelineTask.teleportPostActions` (the platform-neutral replacement for the Bukkit `PostTeleportEvent`).
+
+A complete, commented reference lives in [addons/RTP_ExampleAddon](https://github.com/DailyStruggle/RTP/tree/V3/addons/RTP_ExampleAddon).
+
+> Verifiers run asynchronously: they must not block, perform main-thread chunk I/O, or swallow exceptions (S-004 / S-005).
+
+### Bukkit Events
+For Bukkit-family-only plugins, RTP fires custom Bukkit events you can listen to:
 
 * PlayerQueuePopEvent - when a player is selected for teleportation
 * PlayerQueuePushEvent - when a player begins waiting for a new location to generate
-* PostLoadChunksEvent - after chunk preload task
-* PostSetupTeleportEvent - after selection tasks
-* PostTeleportEvent - after teleportation task
-* PreLoadChunksEvent - before chunk preload task
-* PreSetupTeleportEvent - before selection task
-* PreTeleportEvent - before teleportation task
+* PreSetupTeleportEvent / PostSetupTeleportEvent - around selection tasks
+* PreLoadChunksEvent / PostLoadChunksEvent - around chunk preload
+* PreTeleportEvent / PostTeleportEvent - around teleportation
 * RandomSelectQueueEvent - when the plugin prepares a location asynchronously
 * TeleportCancelEvent - when a player cancels teleportation
-* TeleportCommandFailEvent - when a teleport command fails
-* TeleportCommandSuccessEvent - when a teleport command succeeds
+* TeleportCommandFailEvent / TeleportCommandSuccessEvent - command outcome
 
-### Doing stuff on event
-In an event listener, reference any event getters and run necessary code.
-```
+```java
 public final class OnRandomTeleport implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onRandomTeleport(PostTeleportEvent event) {
-        if(configs.config.platformRadius>=0) {
-            Bukkit.getScheduler().runTask(plugin, ()->makePlatform(event.getTo()));
-        }
+        // runs last, after other listeners may have adjusted the destination
     }
 }
 ```
-Highest priority should make this run last, in case the location is modified by another listener. In this case, I want to make a platform later.
-
-and I register the listener normally in my main plugin file
-```
-getServer().getPluginManager().registerEvents(new OnRandomTeleport(),this);
-```
-
+Register the listener as usual: `getServer().getPluginManager().registerEvents(new OnRandomTeleport(), this);`
 
 ### Getting a region by name
-You may want to reference or modify a specific region.
-
+```java
+Region region = RTP.selectionAPI.getRegion("regionName");
 ```
-Region region = RTP.selectionAPI.getRegion(String regionName)
-```
-
-### Adding Location Checks
-This plugin keeps a list of method handles for location checking. You can also add arbitrary location checks from various plugins.
-
-Checks can be added by calling Region.addGlobalRegionVerifier() with an appropriate function.
 
 ### Adding Sub-Commands
-If you want to add or replace a sub-command with its own permission, commands, and parameters, you can create custom commands using an included command API, like this:
+You can add a subcommand with its own permission, parameters, and logic through the bundled command framework (`commands-api`):
 
-```
+```java
 RTP.baseCommand.addSubCommand(command);
 ```
-
-As of 2.0.0, parameter decoding is automated. Reference [this package](https://github.com/DailyStruggle/RTP/tree/V2/src/main/java/io/github/dailystruggle/rtp/common/commands) or BukkitTreeCommand for implementing a new subcommand
+Parameter decoding is automated. See the [commands-api author guide](https://github.com/DailyStruggle/RTP/blob/V3/api/commands-api/README.md) and the [command sources](https://github.com/DailyStruggle/RTP/tree/V3/rtp-core/src/main/java/io/github/dailystruggle/rtp/common/commands).
