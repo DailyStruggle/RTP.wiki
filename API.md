@@ -1,46 +1,21 @@
-RTP exposes two integration surfaces:
+This page is the **API reference**: a flat list of the concrete entry points an addon can call. If you are new to building on LeafRTP, start at **[Addon development](https://github.com/DailyStruggle/RTP/wiki/Addon-Development)** (the happy path, the dependency coordinates, and the `RTPAddon` / `ServiceLoader` lifecycle), then come back here for the per-symbol details.
+
+!!! note "Where the introductory material lives now"
+    The JitPack/Gradle/Maven coordinates and the platform-agnostic `RTPAddon` SPI walkthrough are on [Addon development](https://github.com/DailyStruggle/RTP/wiki/Addon-Development); the loader mechanics (where the jar goes, `ServiceLoader` discovery) are on [Addon loading](https://github.com/DailyStruggle/RTP/wiki/Addon-Loading); the full extension map is on [Extending RTP](https://github.com/DailyStruggle/RTP/wiki/Extending-RTP). This page is intentionally just the reference.
+
+LeafRTP exposes two integration surfaces:
 
 - a **platform-agnostic addon SPI** (`rtp-api` + `rtp-core`) that runs on every platform (Bukkit/Paper/Folia, Fabric, NeoForge), and
 - a set of **Bukkit events** for Bukkit-family plugins.
 
-### Referencing RTP as a dependency
-RTP is a multi-module Gradle project published on JitPack. Depend on the modules you need (`rtp-api` for the SPI, `rtp-core` for core types):
-
-Gradle:
-```
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-dependencies {
-    compileOnly 'com.github.DailyStruggle.RTP:rtp-api:VERSION'
-    compileOnly 'com.github.DailyStruggle.RTP:rtp-core:VERSION'
-}
-```
-
-Maven:
-```
-<repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-</repository>
-<dependency>
-    <groupId>com.github.DailyStruggle.RTP</groupId>
-    <artifactId>rtp-api</artifactId>
-    <version>VERSION</version>
-    <scope>provided</scope>
-</dependency>
-```
-
-Use a release tag (e.g. `3.0.1`) or a commit hash for `VERSION`. See [docs/dev/PUBLISHING.md](https://github.com/DailyStruggle/RTP/blob/V3/docs/dev/PUBLISHING.md).
-
-### Platform-agnostic addons (recommended)
-Implement `io.github.dailystruggle.rtp.api.addon.RTPAddon` and ship a `META-INF/services` entry; RTP discovers it via `ServiceLoader` on every platform - no Bukkit plugin loader required. From `onLoad()` you can:
+### `RTPAddon` entry points (reference)
+From an `RTPAddon`'s `onLoad()` you can:
 
 - register a config file (`RTP.configs.putParser(...)`, re-register on `Configs.onReload(...)`),
 - contribute an async location verifier via `RTPAPI.hooks().verifiers().register(coords -> ...)` (the platform-neutral replacement for `Region.addGlobalRegionVerifier`; see ADR-026),
 - observe lifecycle via `TeleportPipelineTask.teleportPostActions` (the platform-neutral replacement for the Bukkit `PostTeleportEvent`).
 
-A complete, commented reference lives in [addons/RTP_ExampleAddon](https://github.com/DailyStruggle/RTP/tree/V3/addons/RTP_ExampleAddon).
+A complete, commented reference lives in [addons/RTP_ExampleAddon](https://github.com/DailyStruggle/RTP/tree/V3/addons/RTP_ExampleAddon) (walkthrough: [Example addon](https://github.com/DailyStruggle/RTP/wiki/Example-Addon)).
 
 > Verifiers run asynchronously: they must not block, perform main-thread chunk I/O, or swallow exceptions (S-004 / S-005).
 

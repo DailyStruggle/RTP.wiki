@@ -69,6 +69,23 @@ permissions:
 
 ---
 
+## Order RTP after a limbo / auth lobby
+
+**What you want:** new players authenticate in a limbo or auth lobby first, and only get scattered once they actually reach the survival world - not while they are still logging in.
+
+**The LeafRTP way:** drive the scatter off the **world the player ends up in**, not off the raw login. Two patterns work:
+
+- **Use `rtp.onevent.changeworld` instead of `.join`.** If your auth flow lands the player in a `limbo`/`auth` world and then sends them to `world` after login, grant `changeworld` (not `join`). The scatter fires when they enter the survival world, after authentication, and never fires in limbo (limbo has no region configured, so there is nothing to scatter into).
+- **Restrict the trigger world by region mapping.** LeafRTP only scatters into a world that has a region mapped to it. Leave your lobby/limbo worlds unmapped (no region), and only the survival world will ever trigger an on-event teleport - even if the player technically "joins" into the lobby first.
+
+!!! warning "Don't grant `rtp.onevent.join` on an auth-lobby stack"
+    `join` fires on every login, including the login that lands the player in limbo. On an auth-lobby setup that can teleport an unauthenticated player or fight with the auth plugin's own move. Prefer `changeworld`, and confirm the auth plugin finishes its world move before LeafRTP's trigger by testing the exact handoff on your stack.
+
+!!! tip "Login-reserve cache still applies"
+    Because the destination world has a region, its login-reserve cache keeps a coordinate ready, so the scatter still feels instant the moment the player crosses into the survival world.
+
+---
+
 ## Skip claimed / protected land
 
 **What you want:** never land a player inside someone else's claim or a protected region.

@@ -18,6 +18,27 @@ Message values accept, in any combination:
 - **Shared `[Pn]` placeholders** come from the `placeholders:` list at the top of the file. `[P0]` is the plugin prefix (a rainbow `[RTP]` by default) and is reused in nearly every message. Add more entries to the list to define `[P1]`, `[P2]`, etc.
 - **Per-message placeholders** (e.g. `[attempts]`, `[world]`, `[delay]`, `[remainingCooldown]`, `[money]`, `[spot]`) are documented in a comment directly above each message that uses them. Only the placeholders listed for a given key are substituted in that message.
 
+### Disabling a message
+
+To silence a message entirely, set its value to an empty string. An empty (or absent) value is treated as "send nothing": RTP skips the output instead of printing a blank line, and this applies to every channel a key can drive - chat, titles, subtitles, action bars, and boss bars.
+
+```yaml
+# Stop the "Teleporting in [delay]" countdown from showing at all:
+delayMessage: ""
+
+# Disable the cooldown reminder:
+cooldownMessage: ""
+```
+
+You can do the same at runtime:
+
+```
+/rtp config messages delayMessage=
+```
+
+> **Note**
+> Disabling a message only hides the text; it does **not** disable the underlying behavior (the cooldown, delay, or gate still applies). Empty the value only when you want the action to stay silent. To change wording instead of hiding it, give the key a non-empty value.
+
 ### Layout
 
 The file is divided into commented sections so related strings stay together:

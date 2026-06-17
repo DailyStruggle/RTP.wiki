@@ -54,13 +54,14 @@ LeafRTP discovers addons with `ServiceLoader` over **the classloader that loaded
 
 | Platform | How to load |
 |---|---|
-| **Any backend platform (recommended)** | Drop the addon jar into the LeafRTP-owned `<pluginDir>/addons/` folder (`plugins/RTP/addons/` on Bukkit / Spigot / Paper / Folia; the platform's RTP config directory on Fabric / NeoForge). LeafRTP scans this folder at startup, loads each jar in a child classloader (parent = LeafRTP's own classloader), and discovers the addon via `ServiceLoader`. The jar does **not** go in `plugins/`, where the server's plugin loader would reject it for lacking a `plugin.yml`. |
+| **Any backend platform (recommended)** | Drop the addon jar into the LeafRTP-owned `<pluginDir>/addons/` folder (`plugins/RTP/addons/` on Bukkit / Spigot / Paper / Folia; the platform's RTP config directory on Fabric / NeoForge). LeafRTP scans this folder at startup, loads each jar in a child classloader (parent = LeafRTP's own classloader), and discovers the addon via `ServiceLoader`. |
+| Bukkit / Spigot / Paper / Folia | The server's `plugins/` folder also works: a bare addon jar there is on a classloader LeafRTP can see, so `ServiceLoader` still discovers it. The server's own plugin loader simply ignores it (no `plugin.yml`), which is harmless. Use whichever location you find tidier. |
 | Bukkit / Spigot / Paper / Folia | Alternatively, bundle/shade the addon into the LeafRTP distribution, or use a thin Bukkit `JavaPlugin` shim that calls `RTP.addons.register(new MyAddon())`. |
 | Fabric / NeoForge | Ship the addon classes inside (or alongside) the LeafRTP mod jar so they share the mod classloader, or have a mod entrypoint call `RTP.addons.register(new MyAddon())`. |
 | Proxy (Velocity / BungeeCord) | Only addons that use the `RTPAPI` query/teleport surface are supported proxy-side: place the jar on the LeafRTP proxy plugin's classpath. Addons touching `RTP.configs` or world state are backend-only. |
 
 !!! tip "The `<pluginDir>/addons/` folder"
-    Every `*.jar` directly inside that folder is added to a child `URLClassLoader` whose parent is the classloader that loaded `rtp-core`, so the addon and the `rtp-api`/`rtp-core` types it references resolve to the **same** classes the running plugin uses. A missing or empty folder is a silent no-op, so the folder is purely optional. A plain plugin jar with only a `plugin.yml` (and no `META-INF/services` descriptor) is ignored.
+    Every `*.jar` directly inside that folder is added to a child `URLClassLoader` whose parent is the classloader that loaded `rtp-core`, so the addon and the `rtp-api`/`rtp-core` types it references resolve to the **same** classes the running plugin uses. A missing or empty folder is a silent no-op, so the folder is purely optional - an addon dropped in the server's `plugins/` folder is discovered too. A plain plugin jar with only a `plugin.yml` (and no `META-INF/services` descriptor) is ignored.
 
 ### Programmatic registration
 

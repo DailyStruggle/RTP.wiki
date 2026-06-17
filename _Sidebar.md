@@ -19,6 +19,7 @@
 <summary>Setup</summary>
 
 - [Typical configuration order](https://github.com/DailyStruggle/RTP/wiki/Typical-Configuration-Order)
+- [Migrating](https://github.com/DailyStruggle/RTP/wiki/Migrating)
 - [Core configuration](https://github.com/DailyStruggle/RTP/wiki/Core-Configuration)
 - [Regions](https://github.com/DailyStruggle/RTP/wiki/Regions)
 - [Worlds](https://github.com/DailyStruggle/RTP/wiki/Worlds)
@@ -64,8 +65,12 @@
 - [Addon loading](https://github.com/DailyStruggle/RTP/wiki/Addon-Loading)
 - [Hooks and verifiers](https://github.com/DailyStruggle/RTP/wiki/Hooks-and-Verifiers)
 - [Building a menu](https://github.com/DailyStruggle/RTP/wiki/Building-a-Menu)
+- [Cross-server RTP for addons](https://github.com/DailyStruggle/RTP/wiki/Cross-Server-RTP-for-Addons)
+- [Writing an effect](https://github.com/DailyStruggle/RTP/wiki/Writing-an-Effect)
 - [Example addon](https://github.com/DailyStruggle/RTP/wiki/Example-Addon)
 - [Sub-commands](https://github.com/DailyStruggle/RTP/wiki/Sub-Commands)
+- [Addon troubleshooting](https://github.com/DailyStruggle/RTP/wiki/Addon-Troubleshooting)
 - [API](https://github.com/DailyStruggle/RTP/wiki/API)
+- [API stability](https://github.com/DailyStruggle/RTP/wiki/API-Stability)
 - [Compiling and editing](https://github.com/DailyStruggle/RTP/wiki/Compiling-and-Editing)
 </details>

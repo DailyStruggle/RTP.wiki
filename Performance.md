@@ -40,4 +40,24 @@
 |---|---|---|
 | `visitorEnabled` | `true` | Background "region data visitor" that gathers bad-location and biome data even when the cache is full, without triggering worldgen. Low impact. |
 
+### Tuning playbook (symptom -> knob)
+
+Change **one knob at a time**, then watch [`/rtp info`](https://github.com/DailyStruggle/RTP/wiki/Diagnostics) for a tick or two before changing anything else. The dashboard counter named in each row is the one to watch.
+
+| Symptom (from `/rtp info`) | Likely cause | First knob to try | Then |
+|---|---|---|---|
+| `cached` sits near zero, `locationQueue` non-zero | Generation is not keeping up with demand | Run [`/rtp scan start region=<name>`](https://github.com/DailyStruggle/RTP/wiki/Scan-and-Spatial-Memory) to build spatial memory | Lower `period` (refill more often), enable `postTeleportQueueing` |
+| `cached` low even when idle | Cache refills too slowly | Lower `period` | Raise the region's `cacheCap` (in the region file) |
+| TPS drops / MSPT spikes during `/rtp` bursts | Too much work per tick | Lower `maxAttempts`; keep `syncLoading: false` | Lower `syncAllottedTime` / `asyncAllottedTime`; raise `minTPS` so refills back off under load |
+| Rising `pipelineMsP95`/`P99` | Chunk-load / verification cost per attempt | Confirm spatial memory is populated (scan); keep `viewDistanceSelect`/`viewDistanceTeleport` at `0` unless you need a buffer | Verify the [Anvil pre-filter](https://github.com/DailyStruggle/RTP/wiki/Why) is active |
+| High `memBadPct`, one dominant `memTopCause` | A filter is rejecting most candidates | Loosen that cause in [safety.yml](https://github.com/DailyStruggle/RTP/wiki/Safety) or [biome controls](https://github.com/DailyStruggle/RTP/wiki/Biome-Controls) | Re-scan after changing geometry/filters |
+| Memory pressure with a huge region | `cacheCap` too high, or scanning an unbounded region | Lower `cacheCap`; do not scan effectively unbounded regions | Let traffic-driven learning fill spatial memory instead |
+| Server hangs while selecting | Synchronous chunk loading | Set `syncLoading: false` (the default) | Never combine high `maxAttempts` with `syncLoading: true` |
+
+!!! warning "The one combination to never ship"
+    High `maxAttempts` **plus** `syncLoading: true` can effectively DDoS your own server: every failed attempt loads chunks synchronously on the tick thread. Keep `syncLoading: false` and let the async pipeline and spatial memory do the work.
+
+!!! tip "Sizing rule of thumb"
+    Bigger regions need either a scan or patience (traffic-driven learning), not a bigger `cacheCap`. The cache holds *ready* coordinates; spatial memory is what makes finding new ones cheap. Front-load learning with `/rtp scan` on reasonably-sized regions, and reserve large/unbounded regions for traffic-driven learning.
+
 `version` is an internal config version - do not change it.
