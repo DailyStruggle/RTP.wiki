@@ -61,6 +61,7 @@
 <summary>Development</summary>
 
 - [Addon development](https://github.com/DailyStruggle/RTP/wiki/Addon-Development)
+- [Architecture](https://github.com/DailyStruggle/RTP/wiki/Architecture)
 - [Extending RTP](https://github.com/DailyStruggle/RTP/wiki/Extending-RTP)
 - [Addon loading](https://github.com/DailyStruggle/RTP/wiki/Addon-Loading)
 - [Hooks and verifiers](https://github.com/DailyStruggle/RTP/wiki/Hooks-and-Verifiers)
