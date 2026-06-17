@@ -77,6 +77,34 @@ You do not address regions directly in the common case - the world-to-region map
 
 ---
 
+## Match it to your server's size and shape
+
+The same model scales from a one-world survival server to a large, multi-world, parallel-threaded network. What changes is how many regions you define and how aggressively you warm them.
+
+=== "Small single-world server"
+
+    If you run one survival world, you need exactly **one region** pointed at that world.
+
+    1. Edit the default region: set its `world` to your world's name (e.g. `world`), pick a `shape`, `radius`, and center - see the [worked example](#a-worked-example) above.
+    2. Leave the `default` world file pointed at it (the out-of-the-box mapping already does this).
+    3. Warm it once with `/rtp scan start region=<name>` and you are done.
+
+    !!! tip "You do not need extra regions"
+        A single-world server never needs more than the default region. Skip the nether/end/custom-dimension regions below until you actually add those worlds.
+
+=== "Big / multi-world / parallel server"
+
+    Larger servers commonly run **many worlds at once** - separate overworld, nether, end, a resource world that resets, minigame worlds, and modded dimensions - and on regionised-threading platforms those worlds (and even areas within one world) run on **parallel threads**.
+
+    - Define **one region per place you want `/rtp` to send players** (overworld, resource world, each dimension), then point each world file at the right region. See [Worlds](https://github.com/DailyStruggle/RTP/wiki/Worlds) and [Regions](https://github.com/DailyStruggle/RTP/wiki/Regions).
+    - Warm each static region with its own `/rtp scan start region=<name>`. Skip warming worlds that reset often (a resource world) - their memory would be invalidated on every reset.
+    - Because the engine does all chunk work off the main thread, it stays compatible with regionised, multi-threaded servers - no world's RTP traffic stalls another's.
+
+    !!! note "New about big, parallel Minecraft servers?"
+        For background on why modern servers split work across worlds and threads (and what "regionised multithreading" means), see PaperMC's documentation on [multi-world setups](https://docs.papermc.io/paper/reference/world-configuration/) and [Folia regionised threading](https://docs.papermc.io/folia/). LeafRTP is built to fit both models.
+
+---
+
 ## Teleport parameters are for testing
 
 You *can* pass parameters (custom shape, radius, center) in a command, but it is **not** the everyday path. Doing so builds a **temporary region** that is deleted after use, remembers no failures, and is therefore uncached - every call pays full generation cost.
