@@ -24,7 +24,7 @@ From `RTPHooks` you reach every behavior-modification registry. Call it from you
 
 ### 1. Region verifiers - `RTPHooks#verifiers()`
 
-Vetoes a candidate teleport location before the player is sent there. Invoked on **every** per-attempt verification pass. A throwing verifier is logged at WARNING and treated as `false` (location rejected) - LeafRTP never silently swallows failures (S-004). This is the seam the eight bundled claim integrations use.
+Vetoes a candidate teleport location before the player is sent there. Invoked on **every** per-attempt verification pass. A throwing verifier is logged at WARNING and treated as `false` (location rejected) - LeafRTP never silently swallows failures (S-004). This is the seam the twelve bundled claim integrations use.
 
 ```java
 RTPAPI.hooks().verifiers().register(coords -> myCheckReturnsTrueIfSafe(coords));

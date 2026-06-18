@@ -149,7 +149,7 @@ When your addon needs more than a shape, reach for the platform-neutral seam bel
 
 ### A more complete example
 
-The verifier seam below vetoes any candidate inside a hypothetical protected area - the same pattern the eight bundled claim integrations use:
+The verifier seam below vetoes any candidate inside a hypothetical protected area - the same pattern the twelve bundled claim integrations use:
 
 ```java
 import io.github.dailystruggle.rtp.api.RTPAPI;
