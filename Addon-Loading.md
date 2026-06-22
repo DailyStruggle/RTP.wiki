@@ -75,6 +75,22 @@ RTP.addons.register(new MyAddon());
 
 ---
 
+## Bundled (jar-shipped) addons
+
+LeafRTP can ship a companion addon **inside its own jar** so a showcase works out of the box with no second download - the GUI destination picker is the current example. These are unpacked into the `<pluginDir>/addons/` folder on first run and then loaded through the ordinary folder-scan path above.
+
+The extraction is keyed on the `addons/` folder **not yet existing**:
+
+- **Fresh install (folder absent):** LeafRTP creates `addons/` and copies each bundled addon jar into it, then scans the folder normally.
+- **Any later run (folder present):** nothing is unpacked - LeafRTP just loads whatever jars are there.
+
+LeafRTP never overwrites a jar you already have: a target file that already exists is left untouched even during first-run extraction.
+
+!!! tip "Turning a bundled addon off"
+    Because a bundled addon becomes a real file in `addons/`, you have two permanent opt-outs: **delete that individual jar** (the folder still exists, so it is never re-extracted), or **configure it off** via its own config under `plugins/RTP/`. Do **not** delete the whole `addons/` folder to disable it - a missing folder is treated as a fresh install and the bundled jars are re-extracted on the next start. Delete the individual jar instead.
+
+---
+
 ## Lifecycle and timing
 
 1. **Discovery + load.** After `rtp-core` finishes initialising, a startup task runs `RTP.addons.discover()`, then `RTP.addons.discoverFromDirectory(<pluginDir>/addons)`, then `RTP.addons.loadAll()`. `loadAll()` calls `onLoad()` exactly once per addon. Loading is deferred to a startup task so the `RTPAPI` delegates installed by the platform adapter (`serverAccessor`, `hooks`, the teleport delegate) are guaranteed non-null inside `onLoad()`.

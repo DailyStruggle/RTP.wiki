@@ -32,8 +32,8 @@ These setups work, but they make teleports expensive - either lagging the player
 !!! warning "Don't run the plugin for the first time on a production server"
     On first run the plugin is unlikely to be configured for your use case, and an unconfigured region has no warmed cache, so the first teleports do all the expensive chunk loading and safety checking on demand. Do a test run on your PC first, configure your regions, then warm them with `/rtp scan start region=<name>` before players arrive. See [Scan and spatial memory](https://github.com/DailyStruggle/RTP/wiki/Scan-and-Spatial-Memory).
 
-!!! warning "Don't wire teleport parameters into player commands, signs, or portals"
-    Parameterized teleports build a throwaway temporary region that is uncached and remembers no past failures, so every call pays full generation cost and can stall under load. Use parameters only to test settings, then bake them into a real named region and point players at a plain `/rtp`. See [Intended usage](https://github.com/DailyStruggle/RTP/wiki/intended-usage).
+!!! warning "Don't wire override parameters into player commands, signs, or portals"
+    *Override* parameters (`shape=`, `radius=`, `centerX=`, ...) build a throwaway temporary region that is uncached and remembers no past failures, so every call pays full generation cost and can stall under load. Use them only to test settings, then bake them into a real named region and point players at a plain `/rtp`. (Targeting an existing region with `world=<name>` or `region=<name>` is fine - those stay cached.) See [Intended usage](https://github.com/DailyStruggle/RTP/wiki/intended-usage).
 
 !!! warning "Don't over-restrict biomes"
     Blacklisting most biomes (or whitelisting only a few) leaves so few valid landing spots that the engine has to reject many candidates before finding one, which causes major lag during teleportation even when it eventually succeeds. (Restrict *all* of them and you cross into the "breaks entirely" bucket above.)

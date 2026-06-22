@@ -37,7 +37,7 @@ vert:
   maxY: 255
   # Scan order: 0 = bottom-up, 1 = top-down, 2 = middle-out, 3 = edges-in,
   # any other value = random order.
-  direction: 0
+  direction: 2
   requireSkyLight: false
 ```
 
@@ -45,16 +45,16 @@ vert:
 |---|---|---|
 | `minY` | `32` | Lowest Y considered. |
 | `maxY` | `127` | Highest Y considered. |
-| `direction` | `0` | Scan order (see values below). |
+| `direction` | `2` | Scan order (see values below). |
 | `requireSkyLight` | `false` | Require direct sky access. |
 
 **`direction` values:**
 
 | Value | Scan order |
 |---|---|
-| `0` | Bottom-up (from `minY` toward `maxY`). The default. |
+| `0` | Bottom-up (from `minY` toward `maxY`). |
 | `1` | Top-down (from `maxY` toward `minY`). |
-| `2` | Middle-out (from the center outward). |
+| `2` | Middle-out (from the center outward). The default. |
 | `3` | Edges-in (from `minY`/`maxY` toward the center). |
 | any other | Random order. |
 

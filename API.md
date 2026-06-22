@@ -13,11 +13,30 @@ From an `RTPAddon`'s `onLoad()` you can:
 
 - register a config file (`RTP.configs.putParser(...)`, re-register on `Configs.onReload(...)`),
 - contribute an async location verifier via `RTPAPI.hooks().verifiers().register(coords -> ...)` (the platform-neutral replacement for `Region.addGlobalRegionVerifier`; see ADR-026),
-- observe lifecycle via `TeleportPipelineTask.teleportPostActions` (the platform-neutral replacement for the Bukkit `PostTeleportEvent`).
+- observe lifecycle via `TeleportPipelineTask.teleportPostActions` (the platform-neutral replacement for the Bukkit `PostTeleportEvent`),
+- react when an admin applies a config prefab via `RTPAPI.onPrefabApplied(consumer -> ...)` (see below).
 
-A complete, commented reference lives in [addons/RTP_ExampleAddon](https://github.com/DailyStruggle/RTP/tree/V3/addons/RTP_ExampleAddon) (walkthrough: [Example addon](https://github.com/DailyStruggle/RTP/wiki/Example-Addon)).
+A complete, commented reference lives in [addons/LeafRTPCountdownAddon](https://github.com/DailyStruggle/RTP/tree/V3/addons/LeafRTPCountdownAddon) (walkthrough: [Example addon](https://github.com/DailyStruggle/RTP/wiki/Example-Addon)).
 
 > Verifiers run asynchronously: they must not block, perform main-thread chunk I/O, or swallow exceptions (S-004 / S-005).
+
+### Reacting to applied prefabs
+
+When a server admin applies a config prefab (`/rtp admin prefab apply` then `confirm`), RTP writes the affected config files, reloads, and then fires a post-apply notification. Subscribe to it to react from your addon (e.g. refresh cached config, rebuild a menu, emit your own audit line):
+
+```java
+AutoCloseable subscription = RTPAPI.onPrefabApplied(event -> {
+    // event.prefabId()        - the applied prefab's id
+    // event.callerId()        - the admin who applied it
+    // event.writtenFiles()    - file ids written (e.g. "performance", "regions/default")
+    // event.changes()         - per-file List<PrefabChange> (keyPath / oldValue / newValue)
+    // event.reloadSucceeded() - whether the post-write config reload succeeded
+});
+// later, to stop listening:
+subscription.close();
+```
+
+This is a fire-and-forget notification (it cannot veto or alter the apply, which has already happened). It is safe to register before `rtp-core` has finished loading. The subscriber runs on whatever thread executed the confirm command, so re-schedule onto the RTP scheduler before touching the world. A subscriber that throws is isolated so it cannot break delivery to the other subscribers.
 
 ### Bukkit Events
 For Bukkit-family-only plugins, RTP fires custom Bukkit events you can listen to:

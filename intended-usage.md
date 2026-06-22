@@ -16,7 +16,7 @@ LeafRTP is built around one idea: **a region is a pre-defined area with its own 
 5. Players run a plain **`/rtp`**, which resolves to their world's region.
 
 !!! tip "Plain `/rtp` is the supported path"
-    The everyday command for players, signs, and portals is a bare `/rtp` (or `/rtp <world>`). That path is cached, safety-checked, and remembers failures. Parameterized commands are not - see [the warning below](#teleport-parameters-are-for-testing).
+    The everyday command for players, signs, and portals is a bare `/rtp` (or `/rtp world=<name>` to target a specific world's region). Those resolve to a configured region, so they are cached, safety-checked, and remember failures. *Override* parameters (`shape=`, `radius=`, `centerX=`, ...) are not - see [the warning below](#teleport-parameters-are-for-testing).
 
 ---
 
@@ -71,9 +71,10 @@ LeafRTP uses **default region/world data** as the template for any world or regi
 | Player runs | Teleports using |
 |---|---|
 | `/rtp` | The region configured for the player's **current** world |
-| `/rtp <world>` | The region configured for the **named** world |
+| `/rtp world=<name>` | The region configured for the **named** world |
+| `/rtp region=<name>` | The named region directly |
 
-You do not address regions directly in the common case - the world-to-region mapping does it.
+Commands use `key=value` parameters, not bare positionals (there is no `/rtp <world>` - it is `/rtp world=<name>`). In the common case you do not address regions directly - the world-to-region mapping does it.
 
 ---
 
@@ -107,10 +108,10 @@ The same model scales from a one-world survival server to a large, multi-world, 
 
 ## Teleport parameters are for testing
 
-You *can* pass parameters (custom shape, radius, center) in a command, but it is **not** the everyday path. Doing so builds a **temporary region** that is deleted after use, remembers no failures, and is therefore uncached - every call pays full generation cost.
+You *can* pass *override* parameters (custom `shape`, `radius`, `centerX`/`centerZ`) in a command, but it is **not** the everyday path. Doing so builds a **temporary region** that is deleted after use, remembers no failures, and is therefore uncached - every call pays full generation cost. (`world=` and `region=` are different: they point at an existing configured region and stay cached.)
 
-!!! warning "Never wire parameters into player commands, signs, or portals"
-    They skip caching and spatial memory, so they are far more expensive and can stall under load. Use parameters to test a region's settings, then bake them into a named region and point players at a plain `/rtp`. See [What NOT to do!](https://github.com/DailyStruggle/RTP/wiki/What-NOT-to-do!).
+!!! warning "Never wire override parameters into player commands, signs, or portals"
+    Override parameters skip caching and spatial memory, so they are far more expensive and can stall under load. Use them to test a region's settings, then bake them into a named region and point players at a plain `/rtp`. See [What NOT to do!](https://github.com/DailyStruggle/RTP/wiki/What-NOT-to-do!).
 
 ---
 
@@ -122,7 +123,7 @@ You *can* pass parameters (custom shape, radius, center) in a command, but it is
 | Avoid first-teleport lag | `/rtp scan start region=<name>` after configuring |
 | Change where/how a region lands players | Edit the region (it rebuilds and clears that region's memory) |
 | New worlds "just work" | Keep sane, complete **default** config |
-| Test a one-off shape/radius | Use parameters - never bind them to player commands/signs/portals |
+| Test a one-off shape/radius | Use override parameters - never bind them to player commands/signs/portals |
 
 ---
 

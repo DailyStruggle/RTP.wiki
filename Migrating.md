@@ -13,7 +13,7 @@ Most other RTP solutions are either a single monolithic config or a thin command
 | "Don't land in water/lava/cactus" rules | [safety.yml](https://github.com/DailyStruggle/RTP/wiki/Safety) and [biome controls](https://github.com/DailyStruggle/RTP/wiki/Biome-Controls) |
 | "Skip claimed land" (WorldGuard/Towny/Lands/...) | `reroll*` toggles in [integrations.yml](https://github.com/DailyStruggle/RTP/wiki/Integrations) (no glue) |
 | First-join / join / respawn / world-change scatter scripts | `rtp.onevent.*` permissions (no glue) - see [Common RTP recipes](https://github.com/DailyStruggle/RTP/wiki/Common-RTP-Recipes) |
-| A GUI plugin running `rtp <world>` per slot | The built-in [Menu](https://github.com/DailyStruggle/RTP/wiki/Menu), or a typed [custom menu](https://github.com/DailyStruggle/RTP/wiki/Building-a-Menu) |
+| A GUI plugin running `rtp world=<name>` per slot | The built-in [Menu](https://github.com/DailyStruggle/RTP/wiki/Menu), or a typed [custom menu](https://github.com/DailyStruggle/RTP/wiki/Building-a-Menu) |
 | PlaceholderAPI cooldown/queue lore | LeafRTP's native `%rtp_*%` expansion - see [PlaceholderAPI](https://github.com/DailyStruggle/RTP/wiki/PlaceholderAPI) |
 | "Buy an RTP" / per-world cost | [economy.yml](https://github.com/DailyStruggle/RTP/wiki/Economy) + per-region price overrides |
 | A world pre-generator to warm chunks | `/rtp scan` (off-tick verify + spatial memory) - see [Scan and spatial memory](https://github.com/DailyStruggle/RTP/wiki/Scan-and-Spatial-Memory) |

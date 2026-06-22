@@ -18,7 +18,7 @@ LeafRTP is structurally different, and that difference is what makes the addon A
 The upshot: you write *behavior*, and the engine guarantees *when and where* it runs.
 
 !!! note "One module, every platform"
-    Most addons need **no** platform-specific code. You compile one module against `rtp-api` (and `rtp-core` for core types), and the same jar loads unchanged on Spigot, Paper, Folia, Fabric, and NeoForge. You do **not** write a Bukkit `plugin.yml`, a Fabric `ModInitializer`, or a NeoForge `@Mod` entry point. The reference is [`addons/RTP_ExampleAddon`](https://github.com/DailyStruggle/RTP/tree/V3/addons/RTP_ExampleAddon) - three Java files, zero `org.bukkit.*` imports.
+    Most addons need **no** platform-specific code. You compile one module against `rtp-api` (and `rtp-core` for core types), and the same jar loads unchanged on Spigot, Paper, Folia, Fabric, and NeoForge. You do **not** write a Bukkit `plugin.yml`, a Fabric `ModInitializer`, or a NeoForge `@Mod` entry point. The reference is [`addons/LeafRTPCountdownAddon`](https://github.com/DailyStruggle/RTP/tree/V3/addons/LeafRTPCountdownAddon) - three Java files, zero `org.bukkit.*` imports.
 
 ---
 

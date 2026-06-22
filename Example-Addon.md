@@ -1,4 +1,4 @@
-[`addons/RTP_ExampleAddon`](https://github.com/DailyStruggle/RTP/tree/V3/addons/RTP_ExampleAddon) is the canonical reference addon. It is **platform-agnostic**: it implements the `RTPAddon` SPI, is discovered via `ServiceLoader`, and runs unchanged on Bukkit / Spigot / Paper / Folia, Fabric, and NeoForge - with **zero** `org.bukkit.*` imports and no plugin loader. It deliberately demonstrates the four interfaces most addons need without any real business logic, so it doubles as a working template.
+[`addons/LeafRTPCountdownAddon`](https://github.com/DailyStruggle/RTP/tree/V3/addons/LeafRTPCountdownAddon) is the canonical reference addon. It is **platform-agnostic**: it implements the `RTPAddon` SPI, is discovered via `ServiceLoader`, and runs unchanged on Bukkit / Spigot / Paper / Folia, Fabric, and NeoForge - with **zero** `org.bukkit.*` imports and no plugin loader. It deliberately demonstrates the four interfaces most addons need without any real business logic, so it doubles as a working template.
 
 Read it end-to-end before writing your own. This page summarises the four interfaces it exercises.
 
@@ -10,9 +10,9 @@ Read it end-to-end before writing your own. This page summarises the four interf
 |---|---|
 | `build.gradle` | `compileOnly` for `rtp-api` (the `RTPAddon` SPI) and `rtp-core` (`Configs` / `ConfigParser` / `TeleportPipelineTask`). No `spigot-api`. |
 | `META-INF/services/io.github.dailystruggle.rtp.api.addon.RTPAddon` | The `ServiceLoader` descriptor naming the `RTPAddon` implementation. This is how LeafRTP discovers the addon on every platform. |
-| `example.yml` | Example YAML config the addon ships with. Keys match the enum constants in `ExampleKeys`. |
-| `ExampleKeys.java` | Typed enum of the YAML keys. `ConfigParser<E>` is generic over this enum. |
-| `RTPExampleAddon.java` | The `RTPAddon` implementation. Wires everything up in `onLoad()`. |
+| `countdown.yml` | Example YAML config the addon ships with. Keys match the enum constants in `CountdownKeys`. |
+| `CountdownKeys.java` | Typed enum of the YAML keys. `ConfigParser<E>` is generic over this enum. |
+| `RTPCountdownAddon.java` | The `RTPAddon` implementation. Wires everything up in `onLoad()`. |
 | `ExampleCountdownHooks.java` | Two platform-agnostic teleport countdowns built on `RTP.scheduler` / `RTP.serverAccessor` - no `org.bukkit.*`. |
 
 ---
@@ -21,13 +21,13 @@ Read it end-to-end before writing your own. This page summarises the four interf
 
 ### 1. Configuration - `ConfigParser<E extends Enum<E>>`
 
-Create an enum (`ExampleKeys`) whose constants name your YAML keys, then register a `ConfigParser` against LeafRTP's `Configs` registry so that `/rtp reload` picks up your file and `/rtp config` tab-completes it:
+Create an enum (`CountdownKeys`) whose constants name your YAML keys, then register a `ConfigParser` against LeafRTP's `Configs` registry so that `/rtp reload` picks up your file and `/rtp config` tab-completes it:
 
 ```java
 RTP.configs.putParser(
     new ConfigParser<>(
-        ExampleKeys.class,
-        "example",            // YAML basename => example.yml
+        CountdownKeys.class,
+        "example",            // YAML basename => countdown.yml
         "1.0",                // schema version
         RTP.serverAccessor.getPluginDirectory(),
         null,
@@ -87,10 +87,10 @@ RTPAPI.hooks().pvpCombatState().bind(uuid -> myCombatPlugin.isTagged(uuid));
 From the repository root:
 
 ```powershell
-.\gradlew :addons:RTP_ExampleAddon:build
+.\gradlew :addons:LeafRTPCountdownAddon:build
 ```
 
-The jar lands in `addons/RTP_ExampleAddon/build/libs/`. For where to put it and how to confirm it loaded, see [Addon loading](https://github.com/DailyStruggle/RTP/wiki/Addon-Loading).
+The jar lands in `addons/LeafRTPCountdownAddon/build/libs/`. For where to put it and how to confirm it loaded, see [Addon loading](https://github.com/DailyStruggle/RTP/wiki/Addon-Loading).
 
 ---
 
